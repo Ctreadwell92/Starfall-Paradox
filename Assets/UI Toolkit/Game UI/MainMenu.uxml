@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Game%20UI/main_menu.uss?fileID=7433441132597879392&amp;guid=af8a4f0e877a40740ba8a083c6fcfa10&amp;type=3#main_menu"/>
+    <ui:VisualElement name="Panel" class="panel">
+        <ui:VisualElement name="Container" class="menu" style="width: 650px;">
+            <ui:Button text="Play" name="PlayButton" class="unity-button"/>
+            <ui:Button text="Option Button" name="OptionsButton"/>
+            <ui:Button text="Exit" name="ExitButton"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
