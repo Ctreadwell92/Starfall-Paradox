@@ -1,7 +1,39 @@
 using UnityEngine;
+using UnityEngine.Rendering;
+
+public enum ShotType
+{
+    Normal,
+    Triple,
+    Bomb,
+    Giant,
+    Vortex
+}
 
 public class PlayerCannon : MonoBehaviour
 {
+    // Bullet types
+    public ShotType currentShot = ShotType.Normal;
+
+    [SerializeField]
+    private float tripleShotSpread = 10.0f;
+
+    [SerializeField]
+    private GameObject bombPrefab;
+
+    [SerializeField]
+    private GameObject giantProjectilePrefab;
+
+    [SerializeField]
+    private GameObject vortexPrefab;
+
+    [SerializeField]
+    private float minimumDragDistance = 0.5f;
+
+    // Bullet activation
+    private BombShot activeBomb;
+    private VortexShot activeVortex;
+
     // Multiplier for bullet speed
     public float bulletSpeedMult = 1;
 
@@ -21,10 +53,8 @@ public class PlayerCannon : MonoBehaviour
     // Bullet prefab
     public GameObject bulletPrefab;
 
-
     // Minimum amount of mouse movement required for the cannon to register it as a shot
     private const float minimumTrajectory = 0.2f;
-
 
     // Arrow that renders the target trajectory. Expected to be a child of the player cannon
     private ArrowRenderer arrow;
@@ -59,6 +89,19 @@ public class PlayerCannon : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Bullet switching
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            currentShot++;
+
+            if (currentShot > ShotType.Vortex)
+            {
+                currentShot = ShotType.Normal;
+            }
+
+            Debug.Log("Shot selected: " + currentShot);
+        }
+
         // When the mouse is clicked, start aiming the cannon
         if (Input.GetMouseButtonDown(0))
         {
@@ -93,8 +136,8 @@ public class PlayerCannon : MonoBehaviour
             {
                 arrow.gameObject.SetActive(false);
             }
-            
         }
+
         // When the mouse is released, disable the arrow and fire a projectile
         if (Input.GetMouseButtonUp(0))
         {
@@ -102,9 +145,52 @@ public class PlayerCannon : MonoBehaviour
 
             Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             Vector3 trajectory = trajectoryStartPos - mousePos;
-            FireBullet(trajectory);
+
+            if (trajectory.magnitude < minimumDragDistance)
+            {
+                return;
+            }
+
+            // Firing Logic
+            if (currentShot == ShotType.Normal)
+            {
+                FireBullet(trajectory);
+            }
+            else if (currentShot == ShotType.Triple)
+            {
+                FireTripleShot(trajectory);
+            }
+            else if (currentShot == ShotType.Bomb)
+            {
+                FireBomb(trajectory);
+            }
+            else if (currentShot == ShotType.Giant)
+            {
+                FireGiantProjectile(trajectory);
+            }
+            else if (currentShot == ShotType.Vortex)
+            {
+                FireVortex(trajectory);
+            }
         }
-        
+
+        // Clicking the screen activates Bomb and Vortex early
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (activeBomb != null)
+            {
+                activeBomb.Explode();
+                activeBomb = null;
+                return;
+            }
+
+            if (activeVortex != null)
+            {
+                activeVortex.ActivateVortex();
+                activeVortex = null;
+                return;
+            }
+        }
     }
 
     // Fire a bullet with the given velocity
@@ -114,5 +200,83 @@ public class PlayerCannon : MonoBehaviour
         Rigidbody2D bulletRb = newBullet.GetComponent<Rigidbody2D>();
 
         bulletRb.linearVelocity = bulletVelocity * bulletSpeedMult;
+
+        // Point the bullet in its direction of travel
+        float angle = Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+        newBullet.transform.rotation = Quaternion.Euler(0, 0, angle);
+    }
+
+    public void FireTripleShot(Vector2 bulletVelocity)
+    {
+        // Center bullet
+        FireBullet(bulletVelocity);
+
+        // Left Bullet
+        Vector2 leftVelocity =
+            Quaternion.Euler(0, 0, tripleShotSpread) * bulletVelocity;
+
+        // Right bullet
+        Vector2 rightVelocity =
+            Quaternion.Euler(0, 0, -tripleShotSpread) * bulletVelocity;
+
+        FireBullet(leftVelocity);
+        FireBullet(rightVelocity);
+    }
+
+    private void FireBomb(Vector2 bulletVelocity)
+    {
+        GameObject newBomb = Instantiate(
+            bombPrefab,
+            transform.position,
+            Quaternion.identity
+        );
+
+        activeBomb = newBomb.GetComponent<BombShot>();
+
+        Rigidbody2D rb = newBomb.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = bulletVelocity;
+
+        float angle = Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+
+        newBomb.transform.rotation =
+            Quaternion.Euler(0, 0, angle);
+    }
+
+    private void FireGiantProjectile(Vector2 bulletVelocity)
+    {
+        GameObject newBullet = Instantiate(
+            giantProjectilePrefab,
+            transform.position,
+            Quaternion.identity
+        );
+
+        Rigidbody2D rb = newBullet.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = bulletVelocity;
+
+        float angle =
+            Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+
+        newBullet.transform.rotation =
+            Quaternion.Euler(0, 0, angle);
+    }
+
+    private void FireVortex(Vector2 bulletVelocity)
+    {
+        GameObject newVortex = Instantiate(
+            vortexPrefab,
+            transform.position,
+            Quaternion.identity
+        );
+
+        activeVortex = newVortex.GetComponent<VortexShot>();
+
+        Rigidbody2D rb = newVortex.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = bulletVelocity;
+
+        float angle =
+            Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+
+        newVortex.transform.rotation =
+            Quaternion.Euler(0, 0, angle);
     }
 }
