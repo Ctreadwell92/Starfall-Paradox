@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -12,6 +13,7 @@ public enum ShotType
 
 public class PlayerCannon : MonoBehaviour
 {
+
     // Bullet types
     public ShotType currentShot = ShotType.Normal;
 
@@ -52,6 +54,14 @@ public class PlayerCannon : MonoBehaviour
 
     // Bullet prefab
     public GameObject bulletPrefab;
+
+    // Reference to shots fired counter
+    public TMP_Text shotCounter;
+    // Keeps track of number of shots
+    private int shotsFired = 0;
+
+    // Reference to the "equipped" display text
+    public TMP_Text equippedText;
 
     // Minimum amount of mouse movement required for the cannon to register it as a shot
     private const float minimumTrajectory = 0.2f;
@@ -97,6 +107,26 @@ public class PlayerCannon : MonoBehaviour
             if (currentShot > ShotType.Vortex)
             {
                 currentShot = ShotType.Normal;
+            }
+
+            // update the "equipped" text
+            switch (currentShot)
+            {
+                case (ShotType.Normal):
+                    equippedText.text = "Equipped: Normal";
+                    break;
+                case (ShotType.Triple):
+                    equippedText.text = "Equipped: Triple";
+                    break;
+                case (ShotType.Bomb):
+                    equippedText.text = "Equipped: Bomb";
+                    break;
+                case (ShotType.Giant):
+                    equippedText.text = "Equipped: Giant";
+                    break;
+                case (ShotType.Vortex):
+                    equippedText.text = "Equipped: Vortex";
+                    break;
             }
 
             Debug.Log("Shot selected: " + currentShot);
@@ -150,6 +180,10 @@ public class PlayerCannon : MonoBehaviour
             {
                 return;
             }
+
+            // Increment shots fired counter
+            shotsFired++;
+            shotCounter.text = "Shots fired: " + shotsFired;
 
             // Firing Logic
             if (currentShot == ShotType.Normal)

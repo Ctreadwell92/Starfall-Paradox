@@ -11,6 +11,9 @@ public class Target : MonoBehaviour
     {
         if (collision.CompareTag("Bullet"))
         {
+            GameManager gameMan = FindAnyObjectByType<GameManager>();
+            gameMan.TargetHit();
+
             GameObject newExplosion = Instantiate(explosionPrefab);
             newExplosion.transform.position = transform.position;
             Destroy(gameObject);
