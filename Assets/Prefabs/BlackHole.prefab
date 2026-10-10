@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a1c0af3438fea74e9c9d61af39d89fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlackHole
-  gravityRadius: 8
+  gravityRadius: 5
   gravityForce: 15
   destructionRadius: 1
   destructionEnabled: 0

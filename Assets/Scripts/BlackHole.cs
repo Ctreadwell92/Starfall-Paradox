@@ -42,7 +42,22 @@ public class BlackHole : MonoBehaviour
             // Destroy objects that reach the center.
             if (destructionEnabled && distance <= destructionRadius)
             {
-                Destroy(rb.gameObject);
+                Target target = rb.GetComponent<Target>();
+
+                if (target == null)
+                {
+                    target = rb.GetComponentInParent<Target>();
+                }
+
+                if (target != null)
+                {
+                    target.Die();
+                }
+                else
+                {
+                    Destroy(rb.gameObject);
+                }
+
                 continue;
             }
 
