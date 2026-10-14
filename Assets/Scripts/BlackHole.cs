@@ -5,15 +5,23 @@ public class BlackHole : MonoBehaviour
     [Header("Black Hole Settings")]
     [SerializeField] private float gravityRadius = 8.0f;
     [SerializeField] private float gravityForce = 15.0f;
-    [SerializeField] private float destructionRadius = 1.0f;
 
+    [SerializeField] private float destructionRadius = 1.0f;
     [SerializeField] private bool destructionEnabled = true;
+
+    [SerializeField] private float swirlForce = 10.0f;
+    [SerializeField] private bool swirlEnabled = true;
 
     [SerializeField] private LayerMask affectedLayers;
 
     private void FixedUpdate()
     {
         AttractObjects();
+    }
+
+    public void SetSwirlEnabled(bool enabled)
+    {
+        swirlEnabled = enabled;
     }
 
     private void AttractObjects()
@@ -61,11 +69,16 @@ public class BlackHole : MonoBehaviour
                 continue;
             }
 
+            // Swirling Motion
             Vector2 direction = offset.normalized;
 
-            // Stronger attraction near the center.
+            Vector2 swirlDirection = new Vector2(
+                -direction.y,
+                direction.x
+            );
+
             float strength =
-                1.0f - Mathf.Clamp01(distance / gravityRadius);
+               1.0f - Mathf.Clamp01(distance / gravityRadius);
 
             strength = Mathf.Lerp(0.25f, 1.0f, strength);
 
@@ -73,6 +86,14 @@ public class BlackHole : MonoBehaviour
                 direction * gravityForce * strength,
                 ForceMode2D.Force
             );
+
+            if (swirlEnabled)
+            {
+                rb.AddForce(
+                    swirlDirection * swirlForce * strength,
+                    ForceMode2D.Force
+                );
+            }
         }
     }
 

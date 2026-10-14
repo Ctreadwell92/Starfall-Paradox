@@ -48,7 +48,9 @@ MonoBehaviour:
   gravityRadius: 5
   gravityForce: 15
   destructionRadius: 1
-  destructionEnabled: 0
+  destructionEnabled: 1
+  swirlForce: 10
+  swirlEnabled: 1
   affectedLayers:
     serializedVersion: 2
     m_Bits: 1
