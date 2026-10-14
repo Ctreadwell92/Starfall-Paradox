@@ -46,11 +46,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlackHole
   gravityRadius: 5
-  gravityForce: 15
+  gravityForce: 20
   destructionRadius: 1
   destructionEnabled: 1
-  swirlForce: 10
+  swirlForce: 6
+  maximumSwirlSpeed: 4
   swirlEnabled: 1
+  inwardVelocityDamping: 2
   affectedLayers:
     serializedVersion: 2
     m_Bits: 1
