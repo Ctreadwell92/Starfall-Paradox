@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [HideInInspector]
     public GameObject gameOverCanvas;
 
     [Space]
@@ -23,7 +24,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        gameOverCanvas = GameObject.FindGameObjectWithTag("GameOverCanvas");
+        gameOverCanvas.SetActive(false);
     }
 
     // Update is called once per frame
