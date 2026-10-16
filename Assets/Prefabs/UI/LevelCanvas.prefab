@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5673084279625797437}
   m_Layer: 5
   m_Name: WinText
-  m_TagString: Untagged
+  m_TagString: EndText
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -79,6 +79,13 @@ public class PlayerCannon : MonoBehaviour
     public int ammoGiant = 0;
     public int ammoVortex = 0;
 
+    [Space]
+
+    // The time it will take after the last shot for the "game over" screen to appear
+    public float lastShotGameOverTime = 13;
+    private bool outOfAmmo = false;
+    private bool triggeredGameOver = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -211,6 +218,20 @@ public class PlayerCannon : MonoBehaviour
                 activeVortex.ActivateVortex();
                 activeVortex = null;
                 return;
+            }
+        }
+
+        // If out of ammo, count down until game over
+        if (!triggeredGameOver)
+        {
+            if (outOfAmmo)
+            {
+                lastShotGameOverTime -= Time.deltaTime;
+                if (lastShotGameOverTime <= 0)
+                {
+                    FindAnyObjectByType<GameManager>().GameOver(false);
+                    triggeredGameOver = true;
+                }
             }
         }
     }
@@ -373,6 +394,13 @@ public class PlayerCannon : MonoBehaviour
                 equippedText.text = "Equipped: Vortex";
                 shotCounter.text = "Ammo: " + ammoVortex;
                 break;
+        }
+
+        // If out of ammo, trigger the game over stuff
+        int totalAmmo = ammoNormal + ammoTriple + ammoBomb + ammoGiant + ammoVortex;
+        if (totalAmmo <= 0)
+        {
+            outOfAmmo = true;
         }
     }
 }
