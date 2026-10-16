@@ -8,6 +8,9 @@ public class GravityObject : MonoBehaviour
     // gravity power multiplier
     public float gravityPower = 1;
 
+    // the tags for objects this will apply gravity to
+    public string[] tags = new string[] { "Bullet" };
+
     // Draw the circle shape of the range for the gizmo
     private void OnDrawGizmos()
     {
@@ -23,23 +26,27 @@ public class GravityObject : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Find any bullets that are within range
-        GameObject[] bullets = GameObject.FindGameObjectsWithTag("Bullet");
-        for (int i = 0; i < bullets.Length; i++)
+        // Find any objects that are within range
+        for (int t = 0; t < tags.Length; t++)
         {
-            // apply gravity to the bullets
-            if (bullets[i].TryGetComponent(out Rigidbody2D rb))
+            GameObject[] bullets = GameObject.FindGameObjectsWithTag(tags[t]);
+            for (int i = 0; i < bullets.Length; i++)
             {
-                Vector2 difference = transform.position - bullets[i].transform.position;
-                float distance = difference.magnitude;
-                if (distance < gravityRange)
+                // apply gravity to the bullets
+                if (bullets[i].TryGetComponent(out Rigidbody2D rb))
                 {
-                    Vector2 dir = difference.normalized;
+                    Vector2 difference = transform.position - bullets[i].transform.position;
+                    float distance = difference.magnitude;
+                    if (distance < gravityRange)
+                    {
+                        Vector2 dir = difference.normalized;
 
-                    rb.AddForce(dir * gravityPower * (1 - (distance / gravityRange)));
+                        rb.AddForce(dir * gravityPower * (1 - (distance / gravityRange)));
+                    }
+
                 }
-                
             }
         }
+        
     }
 }
