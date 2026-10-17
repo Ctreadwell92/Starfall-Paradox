@@ -882,7 +882,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GravityObject
   gravityRange: 8.61
-  gravityPower: 2.5
+  gravityPower: 10
   tags:
   - Bullet
   - Asteroid
@@ -1060,6 +1060,46 @@ PrefabInstance:
     - target: {fileID: 1435592200321967878, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
       propertyPath: m_Name
       value: PlayerCannon
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].x
+      value: -4.211394
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].y
+      value: -1.3930224
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].x
+      value: -3.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].y
+      value: -1.0100002
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[2].x
+      value: -3.5686064
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[2].y
+      value: -1.3930224
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].x
+      value: -3.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].y
+      value: -4.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].x
+      value: -3.89
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].y
+      value: -1.0100002
       objectReference: {fileID: 0}
     - target: {fileID: 4967137872005719327, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
       propertyPath: shotCounter

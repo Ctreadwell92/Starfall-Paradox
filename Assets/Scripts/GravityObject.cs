@@ -23,30 +23,30 @@ public class GravityObject : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
+    // Fixed update is called 60 times per second
+    private void FixedUpdate()
     {
         // Find any objects that are within range
         for (int t = 0; t < tags.Length; t++)
         {
-            GameObject[] bullets = GameObject.FindGameObjectsWithTag(tags[t]);
-            for (int i = 0; i < bullets.Length; i++)
+            GameObject[] objs = GameObject.FindGameObjectsWithTag(tags[t]);
+            for (int i = 0; i < objs.Length; i++)
             {
-                // apply gravity to the bullets
-                if (bullets[i].TryGetComponent(out Rigidbody2D rb))
+                // apply gravity to the objects
+                if (objs[i].TryGetComponent(out Rigidbody2D rb))
                 {
-                    Vector2 difference = transform.position - bullets[i].transform.position;
+                    Vector2 difference = transform.position - objs[i].transform.position;
                     float distance = difference.magnitude;
                     if (distance < gravityRange)
                     {
                         Vector2 dir = difference.normalized;
 
-                        rb.AddForce(dir * gravityPower * (1 - (distance / gravityRange)));
+                        rb.AddForce(dir * gravityPower * (1 - (distance / gravityRange) * rb.mass), ForceMode2D.Force);
                     }
 
                 }
             }
         }
-        
     }
+
 }
