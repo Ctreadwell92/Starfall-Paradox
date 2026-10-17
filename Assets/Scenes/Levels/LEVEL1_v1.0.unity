@@ -199,6 +199,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 8916586971641811018, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
+      propertyPath: m_TagString
+      value: Asteroid
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -693,6 +697,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8916586971641811018, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
+      propertyPath: m_TagString
+      value: Asteroid
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -778,11 +786,37 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8916586971641811018, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
+      propertyPath: m_TagString
+      value: Asteroid
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
+--- !u!1 &1836112576 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7054734310596402155, guid: e38a481496711184aa0746907948c3dd, type: 3}
+  m_PrefabInstance: {fileID: 1903686128}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1836112581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1836112576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8efbca9be3f97849a89e7d1f7a28b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GravityObject
+  gravityRange: 5.43
+  gravityPower: 1.1
+  tags:
+  - Bullet
+  - Asteroid
 --- !u!1001 &1903686128
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -857,12 +891,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7054734310596402155, guid: e38a481496711184aa0746907948c3dd, type: 3}
       propertyPath: m_Name
-      value: HomePlanetoid (1)
+      value: Alien Planet
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7054734310596402155, guid: e38a481496711184aa0746907948c3dd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1836112581}
   m_SourcePrefab: {fileID: 100100000, guid: e38a481496711184aa0746907948c3dd, type: 3}
 --- !u!1 &2011451695
 GameObject:
@@ -1212,6 +1249,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8916586971641811018, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
       propertyPath: m_Name
+      value: Asteroid
+      objectReference: {fileID: 0}
+    - target: {fileID: 8916586971641811018, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
+      propertyPath: m_TagString
       value: Asteroid
       objectReference: {fileID: 0}
     m_RemovedComponents: []
