@@ -1,0 +1,43 @@
+:root {
+}
+
+.unity-button {
+    flex-grow: 1;
+    justify-content: flex-start;
+    align-items: auto;
+    align-self: stretch;
+    border-top-width: 0;
+    border-right-width: 0;
+    border-bottom-width: 0;
+    border-left-width: 0;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-bottom-right-radius: 22px;
+    border-bottom-left-radius: 22px;
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    padding-top: 0;
+}
+
+.background-filter {
+    flex-grow: 1;
+    backdrop-filter: blur(4.01);
+    filter: none;
+}
+
+.unity-text-element {
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.unity-button:hover {
+    scale: 0.9 0.9 0.9;
+    transition-timing-function: ease-in-out;
+}
+
+.unity-button:active {
+    scale: 1.1 1.1 1.1;
+    background-color: rgb(49, 101, 255);
+}
