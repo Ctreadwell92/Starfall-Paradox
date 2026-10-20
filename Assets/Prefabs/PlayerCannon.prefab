@@ -200,7 +200,7 @@ MonoBehaviour:
   maxDrawDistance: 6
   arrowStartLength: 1
   arrowLengthMult: 0.5
-  bulletPrefab: {fileID: 2012620260540176662, guid: f3660ddec978d234d9d4877522f9e7f3, type: 3}
+  bulletPrefab: {fileID: 2012620260540176662, guid: c09acc1b6b821e94b94a876555389deb, type: 3}
   shotCounter: {fileID: 0}
   equippedText: {fileID: 0}
   ammoNormal: 3

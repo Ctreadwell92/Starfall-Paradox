@@ -12,13 +12,7 @@ GameObject:
   - component: {fileID: 6971224424561618501}
   - component: {fileID: 8743262804477961776}
   - component: {fileID: 8142053955220213043}
-<<<<<<< HEAD:Assets/Prefabs/Bullet.prefab
-  - component: {fileID: 4719305232815438904}
-  - component: {fileID: 1461104260216507711}
-  - component: {fileID: 2714454371510192862}
-=======
-  - component: {fileID: 8888242254617385083}
->>>>>>> dfebfc94c0d012cea5ca317ee037aa16a3eb1aca:Assets/Prefabs/Bullets/Bullet.prefab
+  - component: {fileID: 2998640436892321558}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Bullet
@@ -162,13 +156,9 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 1
+  m_CollisionDetection: 0
   m_Constraints: 0
-<<<<<<< HEAD:Assets/Prefabs/Bullet.prefab
---- !u!114 &4719305232815438904
-=======
---- !u!114 &8888242254617385083
->>>>>>> dfebfc94c0d012cea5ca317ee037aa16a3eb1aca:Assets/Prefabs/Bullets/Bullet.prefab
+--- !u!114 &2998640436892321558
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -177,38 +167,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 2012620260540176662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-<<<<<<< HEAD:Assets/Prefabs/Bullet.prefab
-  m_Script: {fileID: 11500000, guid: 19fb8c1b00dca9b46a15d8d77fc9e727, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
---- !u!114 &1461104260216507711
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2012620260540176662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ae7461e16eed6f46a85ca342585c0e9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Asteroid11Disabler
---- !u!114 &2714454371510192862
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2012620260540176662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b23ac093f834ee848aafaa038b367a14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Asteroid14Disabler
-=======
   m_Script: {fileID: 11500000, guid: 6d552109de0d8534d83f00fc59c09e94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lifetime
   duration: 10
   particleFX: {fileID: 7107797677632902852, guid: 29522adf6ea8c534bbaa83b0a4607234, type: 3}
->>>>>>> dfebfc94c0d012cea5ca317ee037aa16a3eb1aca:Assets/Prefabs/Bullets/Bullet.prefab
