@@ -195,12 +195,20 @@ MonoBehaviour:
   bombPrefab: {fileID: 2012620260540176662, guid: b9d67dd8e2a02884baa1c0ce8e12548d, type: 3}
   giantProjectilePrefab: {fileID: 2012620260540176662, guid: cde327050b6e40f4d900f71da808fa0f, type: 3}
   vortexPrefab: {fileID: 2012620260540176662, guid: 49cb88e9f55905847abf2f42ec1fe09e, type: 3}
-  minimumDragDistance: 0.3
+  minimumDragDistance: 1
   bulletSpeedMult: 1
   maxDrawDistance: 6
   arrowStartLength: 1
   arrowLengthMult: 0.5
   bulletPrefab: {fileID: 2012620260540176662, guid: f3660ddec978d234d9d4877522f9e7f3, type: 3}
+  shotCounter: {fileID: 0}
+  equippedText: {fileID: 0}
+  ammoNormal: 3
+  ammoTriple: 1
+  ammoBomb: 1
+  ammoGiant: 1
+  ammoVortex: 1
+  lastShotGameOverTime: 13
 --- !u!1 &3796672474132394132
 GameObject:
   m_ObjectHideFlags: 0
