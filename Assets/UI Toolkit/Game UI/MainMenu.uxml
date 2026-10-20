@@ -1,14 +1,10 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Game%20UI/main_menu.uss?fileID=7433441132597879392&amp;guid=af8a4f0e877a40740ba8a083c6fcfa10&amp;type=3#main_menu"/>
-    <ui:VisualElement name="Panel" class="panel" style="align-items: flex-start;">
-        <ui:VisualElement name="Container" class="menu" style="align-items: stretch; justify-content: space-between; align-self: auto; width: 634px; align-content: auto; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px;">
-            <ui:Button text="New Game" name="NewGame" class="unity-button"/>
-            <ui:Button text="Continue Game" name="ContinueGame" class="unity-button"/>
-            <ui:Button text="Select Level" name="LevelSelectionButton" class="unity-button"/>
-            <ui:Button text="Settings" name="SettingButton" class="unity-button"/>
+    <ui:VisualElement name="Panel" class="panel">
+        <ui:VisualElement name="Container" class="menu" style="width: 650px;">
+            <ui:Button text="Play" name="PlayButton" class="unity-button"/>
+            <ui:Button text="Option Button" name="OptionsButton"/>
             <ui:Button text="Exit" name="ExitButton"/>
         </ui:VisualElement>
-        <ui:VisualElement name="MainMenu" style="flex-grow: 1; top: -75px; left: 250px; position: absolute; right: 250px; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Futuristic%20Cosmic%20Main%20Menu%20Logo.png?fileID=2800000&amp;guid=79dbe221b1b235c44b659187c16edee0&amp;type=3#Futuristic Cosmic Main Menu Logo&quot;); height: 360px;"/>
-        <ui:VisualElement name="DisplayScreen" style="flex-grow: 1; position: absolute; right: 75px; top: auto; bottom: 75px; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Paradox%20Pulsar%20Cannon%20Blueprint.png?fileID=2800000&amp;guid=ea41499931c8f1d48a332ea02ecf7f51&amp;type=3#Paradox Pulsar Cannon Blueprint&quot;); width: 687px; height: 442px;"/>
     </ui:VisualElement>
 </ui:UXML>

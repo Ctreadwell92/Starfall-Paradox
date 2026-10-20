@@ -12,10 +12,11 @@ GameObject:
   - component: {fileID: 6971224424561618501}
   - component: {fileID: 8743262804477961776}
   - component: {fileID: 8142053955220213043}
-  - component: {fileID: -7230435074059715052}
-  - component: {fileID: 2928785635428151767}
+  - component: {fileID: 4719305232815438904}
+  - component: {fileID: 1461104260216507711}
+  - component: {fileID: 2714454371510192862}
   m_Layer: 0
-  m_Name: GiantBullet
+  m_Name: Bullet
   m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.23, y: -0.3, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 0}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -86,7 +87,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.1333333, g: 0.5450981, b: 0.1333333, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -144,7 +145,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 10
+  m_Mass: 0.2
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -157,9 +158,9 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 0
---- !u!114 &-7230435074059715052
+--- !u!114 &4719305232815438904
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -168,12 +169,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2012620260540176662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 598ea370156c0134bbf3e5fe7d6e4400, type: 3}
+  m_Script: {fileID: 11500000, guid: 19fb8c1b00dca9b46a15d8d77fc9e727, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GiantShot
-  impactForce: 0
-  minimumForwardSpeed: 5
---- !u!114 &2928785635428151767
+  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+--- !u!114 &1461104260216507711
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -182,8 +181,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 2012620260540176662}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d552109de0d8534d83f00fc59c09e94, type: 3}
+  m_Script: {fileID: 11500000, guid: 0ae7461e16eed6f46a85ca342585c0e9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Lifetime
-  duration: 10
-  particleFX: {fileID: 7107797677632902852, guid: 29522adf6ea8c534bbaa83b0a4607234, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::Asteroid11Disabler
+--- !u!114 &2714454371510192862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012620260540176662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b23ac093f834ee848aafaa038b367a14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asteroid14Disabler

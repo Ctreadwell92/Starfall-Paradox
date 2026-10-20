@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -13,7 +12,6 @@ public enum ShotType
 
 public class PlayerCannon : MonoBehaviour
 {
-
     // Bullet types
     public ShotType currentShot = ShotType.Normal;
 
@@ -55,12 +53,6 @@ public class PlayerCannon : MonoBehaviour
     // Bullet prefab
     public GameObject bulletPrefab;
 
-    // Reference to ammo counter
-    public TMP_Text shotCounter;
-
-    // Reference to the "equipped" display text
-    public TMP_Text equippedText;
-
     // Minimum amount of mouse movement required for the cannon to register it as a shot
     private const float minimumTrajectory = 0.2f;
 
@@ -69,22 +61,6 @@ public class PlayerCannon : MonoBehaviour
 
     // Mouse position when the player clicks to start aiming the cannon
     private Vector3 trajectoryStartPos;
-
-    [Space]
-
-    // Ammo
-    public int ammoNormal = 3;
-    public int ammoTriple = 0;
-    public int ammoBomb = 0;
-    public int ammoGiant = 0;
-    public int ammoVortex = 0;
-
-    [Space]
-
-    // The time it will take after the last shot for the "game over" screen to appear
-    public float lastShotGameOverTime = 13;
-    private bool outOfAmmo = false;
-    private bool triggeredGameOver = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -108,8 +84,6 @@ public class PlayerCannon : MonoBehaviour
         {
             Debug.LogWarning("The player cannon does not have an ArrowRenderer object to display its trajectory!");
         }
-
-        UpdateAmmo();
     }
 
     // Update is called once per frame
@@ -125,9 +99,7 @@ public class PlayerCannon : MonoBehaviour
                 currentShot = ShotType.Normal;
             }
 
-            
-
-            UpdateAmmo();
+            Debug.Log("Shot selected: " + currentShot);
         }
 
         // When the mouse is clicked, start aiming the cannon
@@ -179,27 +151,26 @@ public class PlayerCannon : MonoBehaviour
                 return;
             }
 
-
             // Firing Logic
             if (currentShot == ShotType.Normal)
             {
-                FireBullet(trajectory, true);
+                FireBullet(trajectory);
             }
             else if (currentShot == ShotType.Triple)
             {
-                FireTripleShot(trajectory, true);
+                FireTripleShot(trajectory);
             }
             else if (currentShot == ShotType.Bomb)
             {
-                FireBomb(trajectory, true);
+                FireBomb(trajectory);
             }
             else if (currentShot == ShotType.Giant)
             {
-                FireGiantProjectile(trajectory, true);
+                FireGiantProjectile(trajectory);
             }
             else if (currentShot == ShotType.Vortex)
             {
-                FireVortex(trajectory, true);
+                FireVortex(trajectory);
             }
         }
 
@@ -220,187 +191,92 @@ public class PlayerCannon : MonoBehaviour
                 return;
             }
         }
-
-        // If out of ammo, count down until game over
-        if (!triggeredGameOver)
-        {
-            if (outOfAmmo)
-            {
-                lastShotGameOverTime -= Time.deltaTime;
-                if (lastShotGameOverTime <= 0)
-                {
-                    FindAnyObjectByType<GameManager>().GameOver(false);
-                    triggeredGameOver = true;
-                }
-            }
-        }
     }
 
     // Fire a bullet with the given velocity
-    public void FireBullet(Vector2 bulletVelocity, bool useAmmo)
+    public void FireBullet(Vector2 bulletVelocity)
     {
-        if ((!useAmmo) || ammoNormal > 0)
-        {
-            GameObject newBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
-            Rigidbody2D bulletRb = newBullet.GetComponent<Rigidbody2D>();
+        GameObject newBullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+        Rigidbody2D bulletRb = newBullet.GetComponent<Rigidbody2D>();
 
-            bulletRb.linearVelocity = bulletVelocity * bulletSpeedMult;
+        bulletRb.linearVelocity = bulletVelocity * bulletSpeedMult;
 
-            // Point the bullet in its direction of travel
-            float angle = Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
-            newBullet.transform.rotation = Quaternion.Euler(0, 0, angle);
-
-            if (useAmmo)
-            {
-                ammoNormal--;
-                UpdateAmmo();
-            }
-        }
+        // Point the bullet in its direction of travel
+        float angle = Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+        newBullet.transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    public void FireTripleShot(Vector2 bulletVelocity, bool useAmmo)
+    public void FireTripleShot(Vector2 bulletVelocity)
     {
-        if ((!useAmmo) || ammoTriple > 0)
-        {
-            // Center bullet
-            FireBullet(bulletVelocity, false);
+        // Center bullet
+        FireBullet(bulletVelocity);
 
-            // Left Bullet
-            Vector2 leftVelocity =
-                Quaternion.Euler(0, 0, tripleShotSpread) * bulletVelocity;
+        // Left Bullet
+        Vector2 leftVelocity =
+            Quaternion.Euler(0, 0, tripleShotSpread) * bulletVelocity;
 
-            // Right bullet
-            Vector2 rightVelocity =
-                Quaternion.Euler(0, 0, -tripleShotSpread) * bulletVelocity;
+        // Right bullet
+        Vector2 rightVelocity =
+            Quaternion.Euler(0, 0, -tripleShotSpread) * bulletVelocity;
 
-            FireBullet(leftVelocity, false);
-            FireBullet(rightVelocity, false);
-
-            if (useAmmo)
-            {
-                ammoTriple--;
-                UpdateAmmo();
-            }
-        }
+        FireBullet(leftVelocity);
+        FireBullet(rightVelocity);
     }
 
-    private void FireBomb(Vector2 bulletVelocity, bool useAmmo)
+    private void FireBomb(Vector2 bulletVelocity)
     {
-        if ((!useAmmo) || ammoBomb > 0)
-        {
-            GameObject newBomb = Instantiate(
-                bombPrefab,
-                transform.position,
-                Quaternion.identity
-            );
+        GameObject newBomb = Instantiate(
+            bombPrefab,
+            transform.position,
+            Quaternion.identity
+        );
 
-            activeBomb = newBomb.GetComponent<BombShot>();
+        activeBomb = newBomb.GetComponent<BombShot>();
 
-            Rigidbody2D rb = newBomb.GetComponent<Rigidbody2D>();
-            rb.linearVelocity = bulletVelocity;
+        Rigidbody2D rb = newBomb.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = bulletVelocity;
 
-            float angle = Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+        float angle = Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
 
-            newBomb.transform.rotation =
-                Quaternion.Euler(0, 0, angle);
-
-            if (useAmmo)
-            {
-                ammoBomb--;
-                UpdateAmmo();
-            }
-        }
+        newBomb.transform.rotation =
+            Quaternion.Euler(0, 0, angle);
     }
 
-    private void FireGiantProjectile(Vector2 bulletVelocity, bool useAmmo)
+    private void FireGiantProjectile(Vector2 bulletVelocity)
     {
-        if ((!useAmmo) || ammoGiant > 0)
-        {
-            GameObject newBullet = Instantiate(
+        GameObject newBullet = Instantiate(
             giantProjectilePrefab,
             transform.position,
             Quaternion.identity
         );
 
-            Rigidbody2D rb = newBullet.GetComponent<Rigidbody2D>();
-            rb.linearVelocity = bulletVelocity;
+        Rigidbody2D rb = newBullet.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = bulletVelocity;
 
-            float angle =
-                Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+        float angle =
+            Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
 
-            newBullet.transform.rotation =
-                Quaternion.Euler(0, 0, angle);
-
-            if (useAmmo)
-            {
-                ammoGiant--;
-                UpdateAmmo();
-            }
-        }
+        newBullet.transform.rotation =
+            Quaternion.Euler(0, 0, angle);
     }
 
-    private void FireVortex(Vector2 bulletVelocity, bool useAmmo)
+    private void FireVortex(Vector2 bulletVelocity)
     {
-        if ((!useAmmo) || ammoVortex > 0)
-        {
-            GameObject newVortex = Instantiate(
+        GameObject newVortex = Instantiate(
             vortexPrefab,
             transform.position,
             Quaternion.identity
         );
 
-            activeVortex = newVortex.GetComponent<VortexShot>();
+        activeVortex = newVortex.GetComponent<VortexShot>();
 
-            Rigidbody2D rb = newVortex.GetComponent<Rigidbody2D>();
-            rb.linearVelocity = bulletVelocity;
+        Rigidbody2D rb = newVortex.GetComponent<Rigidbody2D>();
+        rb.linearVelocity = bulletVelocity;
 
-            float angle =
-                Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
+        float angle =
+            Mathf.Atan2(bulletVelocity.y, bulletVelocity.x) * Mathf.Rad2Deg;
 
-            newVortex.transform.rotation =
-                Quaternion.Euler(0, 0, angle);
-
-            if (useAmmo)
-            {
-                ammoVortex--;
-                UpdateAmmo();
-            }
-        }
-    }
-
-    // Update the selection/ammo counter 
-    private void UpdateAmmo()
-    {
-        // update the "equipped" text
-        switch (currentShot)
-        {
-            case (ShotType.Normal):
-                equippedText.text = "Equipped: Normal";
-                shotCounter.text = "Ammo: " + ammoNormal;
-                break;
-            case (ShotType.Triple):
-                equippedText.text = "Equipped: Triple";
-                shotCounter.text = "Ammo: " + ammoTriple;
-                break;
-            case (ShotType.Bomb):
-                equippedText.text = "Equipped: Bomb";
-                shotCounter.text = "Ammo: " + ammoBomb;
-                break;
-            case (ShotType.Giant):
-                equippedText.text = "Equipped: Giant";
-                shotCounter.text = "Ammo: " + ammoGiant;
-                break;
-            case (ShotType.Vortex):
-                equippedText.text = "Equipped: Vortex";
-                shotCounter.text = "Ammo: " + ammoVortex;
-                break;
-        }
-
-        // If out of ammo, trigger the game over stuff
-        int totalAmmo = ammoNormal + ammoTriple + ammoBomb + ammoGiant + ammoVortex;
-        if (totalAmmo <= 0)
-        {
-            outOfAmmo = true;
-        }
+        newVortex.transform.rotation =
+            Quaternion.Euler(0, 0, angle);
     }
 }

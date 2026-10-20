@@ -5,9 +5,6 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bullet
-  - GameOverCanvas
-  - EndText
-  - Asteroid
   layers:
   - Default
   - TransparentFX

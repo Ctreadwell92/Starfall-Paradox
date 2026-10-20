@@ -5,8 +5,6 @@
     padding-bottom: 50px;
     padding-right: 50px;
     padding-left: 50px;
-    left: auto;
-    background-image: url("project://database/Assets/UI%20Toolkit/UI%20Images/Cinematic%20Nebula%20Planet%20Horizon.png?fileID=2800000&guid=796e533f6dc00dd4fbb63ebc400ca01c&type=3#Cinematic Nebula Planet Horizon");
 }
 
 .hide {
@@ -31,46 +29,26 @@
     margin-right: 0;
     margin-bottom: 0;
     margin-left: 0;
-    left: 0;
-    position: absolute;
-    bottom: 75px;
-    top: 250px;
 }
-
-
 
 
 
 .unity-button {
+    background-color: rgb(91, 38, 38);
     flex-grow: 1;
-    border-left-color: rgba(0, 0, 0, 0);
-    border-right-color: rgba(0, 0, 0, 0);
-    border-top-color: rgba(0, 0, 0, 0);
-    border-bottom-color: rgba(0, 0, 0, 0);
-    background-image: url("project://database/Assets/UI%20Toolkit/UI%20Images/Futuristic%20Neon%20Sci-Fi%20UI%20Frame.png?fileID=2800000&guid=30cdfeffc199f844d9b44d2b4adf8e92&type=3#Futuristic Neon Sci-Fi UI Frame");
-    background-size: 100% 184%;
-    margin-top: 5px;
-    margin-right: 5px;
-    margin-bottom: 5px;
-    margin-left: 5px;
     padding-top: 0;
     padding-right: 0;
     padding-bottom: 0;
     padding-left: 0;
-    justify-content: flex-start;
-    align-items: auto;
-    align-content: auto;
-    background-color: rgba(0, 0, 0, 0);
-    color: rgb(255, 255, 255);
-    font-size: 48px;
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    margin-left: 10px;
 }
 
 .unity-button:hover {
+    background-color: rgb(255, 255, 255);
+    scale: 1.1 1.1 1.1;
+    transition-property: scale;
     transition-duration: 0.25s;
-    scale: 1.05 1.05 1.05;
-}
-
-.unity-button:active {
-    transition-duration: 0.125s;
-    scale: 0.9 0.9 0.9;
 }
