@@ -346,12 +346,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (22)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
---- !u!1001 &322548615
+--- !u!1001 &189818110
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -361,11 +362,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6168850073030659960, guid: 4918671572f50394aa08d1af69f5a6e9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.39
+      value: 1.43
       objectReference: {fileID: 0}
     - target: {fileID: 6168850073030659960, guid: 4918671572f50394aa08d1af69f5a6e9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.18
+      value: 0.20075735
       objectReference: {fileID: 0}
     - target: {fileID: 6168850073030659960, guid: 4918671572f50394aa08d1af69f5a6e9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -460,7 +461,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (19)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -517,7 +519,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (17)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -776,7 +779,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 736942281}
-  - component: {fileID: 736942280}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -784,19 +786,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &736942280
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 736942279}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e18875214ecdcf44a1fb6163b367825, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  targetsToHit: 1
 --- !u!4 &736942281
 Transform:
   m_ObjectHideFlags: 0
@@ -864,7 +853,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (11)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -921,7 +911,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (3)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1659,7 +1650,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (20)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1821,7 +1813,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (13)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1878,7 +1871,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (4)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2072,7 +2066,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (2)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2129,7 +2124,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (10)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2186,7 +2182,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Asteroid (1)
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2537247696839136530, guid: bc5c154a21fca4e4e982cbe968122714, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2638,6 +2635,6 @@ SceneRoots:
   - {fileID: 63211620}
   - {fileID: 1972972177}
   - {fileID: 52188015}
-  - {fileID: 322548615}
   - {fileID: 736942281}
   - {fileID: 46942188}
+  - {fileID: 189818110}

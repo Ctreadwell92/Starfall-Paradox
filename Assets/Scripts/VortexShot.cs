@@ -65,6 +65,8 @@ public class VortexShot : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Kinematic;
         }
+
+
     }
 
     private void PullObjects()
@@ -75,6 +77,9 @@ public class VortexShot : MonoBehaviour
         foreach (Collider2D objectHit in objectsHit)
         {
             Rigidbody2D rb = objectHit.attachedRigidbody;
+
+            if (rb == null || rb.bodyType != RigidbodyType2D.Dynamic)
+                continue;
 
             if (rb == null)
                 continue;
@@ -95,7 +100,7 @@ public class VortexShot : MonoBehaviour
             // 0 at the edge of the vortex,
             // 1 near the center.
             float strength =
-                1.0f - Mathf.Clamp01(distance * pullRadius);
+                1.0f - Mathf.Clamp01(distance / pullRadius);
 
             // Outer edge
             strength = Mathf.Lerp(0.25f, 1.0f, strength);
