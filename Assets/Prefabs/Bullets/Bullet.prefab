@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8743262804477961776}
   - component: {fileID: 8142053955220213043}
   - component: {fileID: 2998640436892321558}
+  - component: {fileID: 4138392794685290329}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Bullet
@@ -172,3 +173,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Lifetime
   duration: 10
   particleFX: {fileID: 7107797677632902852, guid: 29522adf6ea8c534bbaa83b0a4607234, type: 3}
+--- !u!114 &4138392794685290329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012620260540176662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e00d4a85e21290c4e9a5b959e2c0c90b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenWrap
