@@ -110,7 +110,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -135,8 +135,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObject
   materialType: 1
+  destructionEffect: {fileID: 7107797677632902852, guid: 29522adf6ea8c534bbaa83b0a4607234, type: 3}
+  maxDurability: 40
+  currentDurability: 0
+  minimumImpactSpeed: 2
+  damageMultiplier: 3
   hitCooldown: 0.2
-  destructionEffect: {fileID: 0}
   spriteRenderer: {fileID: 0}
   undamagedSprite: {fileID: 0}
   damagedSprite: {fileID: 0}

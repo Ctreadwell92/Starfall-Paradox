@@ -12,11 +12,17 @@ public class DestructibleObject : MonoBehaviour
     [Header("Material Settings")]
     [SerializeField] private MaterialType materialType;
 
-    [Header("Impact Settings")]
-    [SerializeField] private float hitCooldown = 0.2f;
-
     [Header("Destruction Settings")]
     [SerializeField] private GameObject destructionEffect;
+
+    [Header("Durability")]
+    [SerializeField] private float maxDurability = 30f;
+    [SerializeField] private float currentDurability;
+
+    [Header("Impact Damage")]
+    [SerializeField] private float minimumImpactSpeed = 1f;
+    [SerializeField] private float damageMultiplier = 3f;
+    [SerializeField] private float hitCooldown = 0.15f;
 
     [Header("Visual Damage Settings")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -28,47 +34,14 @@ public class DestructibleObject : MonoBehaviour
     [SerializeField] private Color damagedColor = new Color(1f, 0.85f, 0.85f, 1f);
     [SerializeField] private Color heavilyDamagedColor = new Color(1f, 0.65f, 0.65f, 1f);
 
-    private int currentDurability;
-    private int maxDurability;
-    private float minimumImpactSpeed;
-    private float lastHitTime = -100f;
+    private float lastHitTime = -999f;
+
     private bool isDestroyed = false;
 
     private void Awake()
     {
-        if (spriteRenderer == null)
-        {
-            spriteRenderer = GetComponent<SpriteRenderer>();
-        }
-    }
-
-    private void Start()
-    {
-        InitializeMaterial();
-        UpdateDamageVisuals();
-    }
-
-    private void InitializeMaterial()
-    {
-        switch (materialType)
-        {
-            case MaterialType.Stone:
-                maxDurability = 2;
-                minimumImpactSpeed = 2.5f;
-                break;
-
-            case MaterialType.Steel:
-                maxDurability = 4;
-                minimumImpactSpeed = 4.0f;
-                break;
-
-            case MaterialType.MetalAlloy:
-                maxDurability = 6;
-                minimumImpactSpeed = 6.0f;
-                break;
-        }
-
         currentDurability = maxDurability;
+        UpdateDamageVisuals();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -79,27 +52,41 @@ public class DestructibleObject : MonoBehaviour
         if (Time.time - lastHitTime < hitCooldown)
             return;
 
-        float impactSpeed = 0f;
+        Rigidbody2D myBody = GetComponent<Rigidbody2D>();
+        Rigidbody2D otherBody = collision.rigidbody;
 
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            float normalSpeed = Mathf.Abs(
-                Vector2.Dot(
-                    collision.relativeVelocity,
-                    contact.normal
-                )
-            );
-
-            impactSpeed = Mathf.Max(impactSpeed, normalSpeed);
-        }
-
-        if (impactSpeed < minimumImpactSpeed)
+        if (myBody == null)
             return;
 
-        TakeDamage(1);
+        float myMass = myBody.mass;
+        float effectiveMass = myMass;
+
+        if (otherBody != null && otherBody != myBody
+            && otherBody.bodyType == RigidbodyType2D.Dynamic)
+        {
+            float otherMass = otherBody.mass;
+
+            effectiveMass = (myMass * otherMass)
+                            / (myMass + otherMass);
+        }
+
+        float impactStrength =
+            collision.relativeVelocity.magnitude * effectiveMass;
+
+        if (impactStrength < minimumImpactSpeed)
+            return;
+
+        float damage = (impactStrength - minimumImpactSpeed)
+                       * damageMultiplier;
+
+        if (damage <= 0f)
+            return;
+
+        lastHitTime = Time.time;
+        TakeDamage(damage);
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(float damage)
     {
         if (isDestroyed || damage <= 0)
             return;
@@ -126,33 +113,45 @@ public class DestructibleObject : MonoBehaviour
         }
     }
 
+    // Will most likely be removed once we have damage sprites!!!
     private void UpdateDamageVisuals()
     {
         if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
+
+        if (spriteRenderer == null || maxDurability <= 0f)
             return;
 
-        float durabilityPercent = (float)currentDurability / maxDurability;
+        float durabilityPercent =
+            Mathf.Clamp01(currentDurability / maxDurability);
 
         if (durabilityPercent > 0.66f)
         {
             if (undamagedSprite != null)
                 spriteRenderer.sprite = undamagedSprite;
-
-            spriteRenderer.color = undamagedColor;
         }
         else if (durabilityPercent > 0.33f)
         {
             if (damagedSprite != null)
                 spriteRenderer.sprite = damagedSprite;
-
-            spriteRenderer.color = damagedColor;
         }
-        else if (currentDurability > 0)
+        else if (currentDurability > 0f)
         {
             if (heavilyDamagedSprite != null)
                 spriteRenderer.sprite = heavilyDamagedSprite;
+        }
 
-            spriteRenderer.color = heavilyDamagedColor;
+        if (durabilityPercent > 0.66f)
+        {
+            float t = (1f - durabilityPercent) / 0.34f;
+            spriteRenderer.color =
+                Color.Lerp(undamagedColor, damagedColor, t);
+        }
+        else
+        {
+            float t = (0.66f - durabilityPercent) / 0.66f;
+            spriteRenderer.color =
+                Color.Lerp(damagedColor, heavilyDamagedColor, t);
         }
     }
 

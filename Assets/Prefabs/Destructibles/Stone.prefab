@@ -135,8 +135,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleObject
   materialType: 0
+  destructionEffect: {fileID: 7107797677632902852, guid: 29522adf6ea8c534bbaa83b0a4607234, type: 3}
+  maxDurability: 20
+  currentDurability: 0
+  minimumImpactSpeed: 1
+  damageMultiplier: 5
   hitCooldown: 0.2
-  destructionEffect: {fileID: 0}
   spriteRenderer: {fileID: 0}
   undamagedSprite: {fileID: 0}
   damagedSprite: {fileID: 0}
