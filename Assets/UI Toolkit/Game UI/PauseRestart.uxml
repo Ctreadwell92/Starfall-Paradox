@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Game%20UI/Styles/pause_screen.uss?fileID=7433441132597879392&amp;guid=39b873d5b13c2f745a8168159bcc9537&amp;type=3#pause_screen"/>
+    <ui:VisualElement name="Container" style="flex-grow: 1; right: 65px; top: 15px; position: absolute; flex-direction: row; height: 68px; width: 270px;">
+        <ui:Button text="Pause" name="PauseBtn" style="font-size: 20px; flex-shrink: 0;"/>
+        <ui:Button text="Restart" enable-rich-text="true" name="RestartBtn" style="-unity-text-auto-size: best-fit 10px 100px; font-size: 20px;"/>
+    </ui:VisualElement>
+</ui:UXML>

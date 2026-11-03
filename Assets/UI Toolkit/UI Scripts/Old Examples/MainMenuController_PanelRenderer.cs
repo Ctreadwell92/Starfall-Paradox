@@ -9,7 +9,7 @@ public class MainMenuController_PanelRenderer : MonoBehaviour
     [SerializeField] UnityEvent startGameEvent;
 
 
-    private int counter = 0;
+    //private int counter = 0;
 
     private void Awake()
     {

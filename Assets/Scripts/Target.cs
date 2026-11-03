@@ -12,6 +12,10 @@ public class Target : MonoBehaviour
     {
         if (collision.CompareTag("Bullet"))
         {
+            // Updated Code for testing UI  - Treadwell 
+            GameManager_UI gameManager = GameManager_UI.Instance;
+            gameManager.ReduceTargetCount();
+
             Die();
         }
     }
@@ -26,7 +30,7 @@ public class Target : MonoBehaviour
         GameManager gameMan =
             FindAnyObjectByType<GameManager>();
 
-        if (gameMan != null )
+        if (gameMan != null)
         {
             gameMan.TargetHit();
         }

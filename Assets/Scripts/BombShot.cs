@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class BombShot : MonoBehaviour
 {
@@ -11,7 +11,7 @@ public class BombShot : MonoBehaviour
 
     private float timer;
 
-    private bool exploded = false;
+    //private bool exploded = false;
     private bool fuseStarted = false;
 
     void Start()
@@ -23,7 +23,7 @@ public class BombShot : MonoBehaviour
     {
         if (!fuseStarted)
             return;
-        
+
         timer -= Time.deltaTime;
 
         if (timer <= 0.0f)

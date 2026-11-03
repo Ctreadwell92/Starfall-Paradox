@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 public enum ShotType
 {
@@ -90,7 +89,7 @@ public class PlayerCannon : MonoBehaviour
     void Start()
     {
         // Find the arrow trajectory object
-        for(int i = 0; i < transform.childCount; i++)
+        for (int i = 0; i < transform.childCount; i++)
         {
             GameObject curObj = transform.GetChild(i).gameObject;
             if (curObj.TryGetComponent(out ArrowRenderer arrowPart))
@@ -109,12 +108,23 @@ public class PlayerCannon : MonoBehaviour
             Debug.LogWarning("The player cannon does not have an ArrowRenderer object to display its trajectory!");
         }
 
+        // Update the ammo display at the start of the game - Treadwell
         UpdateAmmo();
+        if (GameManager_UI.Instance != null)
+        {
+            GameManager_UI.Instance.UpdatedTotalAmmoAmount(TotalAmmo());
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        // Check if the game is paused or game over, and if so, don't allow the player to shoot or switch ammo - Treadwell
+        if (PauseManager.Instance != null && PauseManager.Instance.IsPaused || GameManager_UI.Instance != null && GameManager_UI.Instance.IsGameOver)
+        {
+            return;
+        }
+
         // Bullet switching
         if (Input.GetKeyDown(KeyCode.Space))
         {
@@ -125,7 +135,7 @@ public class PlayerCannon : MonoBehaviour
                 currentShot = ShotType.Normal;
             }
 
-            
+
 
             UpdateAmmo();
         }
@@ -372,35 +382,71 @@ public class PlayerCannon : MonoBehaviour
     private void UpdateAmmo()
     {
         // update the "equipped" text
+        if (equippedText != null && shotCounter != null)
+        {
+            switch (currentShot)
+            {
+                case (ShotType.Normal):
+                    equippedText.text = "Equipped: Normal";
+                    shotCounter.text = "Ammo: " + ammoNormal;
+                    break;
+                case (ShotType.Triple):
+                    equippedText.text = "Equipped: Triple";
+                    shotCounter.text = "Ammo: " + ammoTriple;
+                    break;
+                case (ShotType.Bomb):
+                    equippedText.text = "Equipped: Bomb";
+                    shotCounter.text = "Ammo: " + ammoBomb;
+                    break;
+                case (ShotType.Giant):
+                    equippedText.text = "Equipped: Giant";
+                    shotCounter.text = "Ammo: " + ammoGiant;
+                    break;
+                case (ShotType.Vortex):
+                    equippedText.text = "Equipped: Vortex";
+                    shotCounter.text = "Ammo: " + ammoVortex;
+                    break;
+            }
+        }
+
+        // Update the GameManager with the current ammo amount - Treadwell
+        int currentAmmoAmount = 0;
         switch (currentShot)
         {
             case (ShotType.Normal):
-                equippedText.text = "Equipped: Normal";
-                shotCounter.text = "Ammo: " + ammoNormal;
+                currentAmmoAmount = ammoNormal;
                 break;
             case (ShotType.Triple):
-                equippedText.text = "Equipped: Triple";
-                shotCounter.text = "Ammo: " + ammoTriple;
+                currentAmmoAmount = ammoTriple;
                 break;
             case (ShotType.Bomb):
-                equippedText.text = "Equipped: Bomb";
-                shotCounter.text = "Ammo: " + ammoBomb;
+                currentAmmoAmount = ammoBomb;
                 break;
             case (ShotType.Giant):
-                equippedText.text = "Equipped: Giant";
-                shotCounter.text = "Ammo: " + ammoGiant;
+                currentAmmoAmount = ammoGiant;
                 break;
             case (ShotType.Vortex):
-                equippedText.text = "Equipped: Vortex";
-                shotCounter.text = "Ammo: " + ammoVortex;
+                currentAmmoAmount = ammoVortex;
                 break;
         }
+        if (GameManager_UI.Instance != null)
+        {
+            GameManager_UI.Instance.ChangeAmmoType(currentShot);
+            GameManager_UI.Instance.UpdateCurrentAmmoAmount(currentAmmoAmount);
+
+        }
+
 
         // If out of ammo, trigger the game over stuff
-        int totalAmmo = ammoNormal + ammoTriple + ammoBomb + ammoGiant + ammoVortex;
+        int totalAmmo = TotalAmmo();
         if (totalAmmo <= 0)
         {
             outOfAmmo = true;
         }
+    }
+
+    private int TotalAmmo()
+    {
+        return ammoNormal + ammoTriple + ammoBomb + ammoGiant + ammoVortex;
     }
 }

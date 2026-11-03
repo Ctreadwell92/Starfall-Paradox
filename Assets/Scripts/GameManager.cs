@@ -1,7 +1,6 @@
-using UnityEngine;
-using TMPro;
-
 using System.Collections;
+using TMPro;
+using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
@@ -123,14 +122,16 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        gameOverCanvas = GameObject.FindGameObjectWithTag("GameOverCanvas");
-        endText = GameObject.FindGameObjectWithTag("EndText").GetComponent<TMP_Text>();
+        // Updated UI - Treadwell
+        //gameOverCanvas = GameObject.FindGameObjectWithTag("GameOverCanvas");
+        //endText = GameObject.FindGameObjectWithTag("EndText").GetComponent<TMP_Text>();
+        if (gameOverCanvas == null || endText == null) return;
 
         gameOverCanvas.SetActive(false);
     }
 
     void Update()
     {
-        
+
     }
 }

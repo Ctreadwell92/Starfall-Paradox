@@ -8,6 +8,7 @@ TagManager:
   - GameOverCanvas
   - EndText
   - Asteroid
+  - Target
   layers:
   - Default
   - TransparentFX

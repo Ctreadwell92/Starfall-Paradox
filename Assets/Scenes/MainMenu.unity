@@ -406,7 +406,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03f7a6d200c858644afe36ec649cef18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TitleScreenController
-  ui: {fileID: 0}
+  ui: {fileID: 740964427}
   startGameEvent:
     m_PersistentCalls:
       m_Calls:
