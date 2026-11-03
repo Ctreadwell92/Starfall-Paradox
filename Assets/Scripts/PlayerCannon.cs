@@ -447,6 +447,6 @@ public class PlayerCannon : MonoBehaviour
 
     private int TotalAmmo()
     {
-        return ammoNormal + ammoTriple + ammoBomb + ammoGiant + ammoVortex;
+        return ammoNormal + ammoTriple * 3 + ammoBomb + ammoGiant + ammoVortex;
     }
 }
