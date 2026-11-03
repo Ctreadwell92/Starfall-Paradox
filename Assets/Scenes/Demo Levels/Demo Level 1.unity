@@ -1728,6 +1728,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.088611364
       objectReference: {fileID: 0}
+    - target: {fileID: 4244059372086834780, guid: e38a481496711184aa0746907948c3dd, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4951874585088256561, guid: e38a481496711184aa0746907948c3dd, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.96
@@ -1823,31 +1827,47 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3808989274571298810, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -75
+      value: -28.999985
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338826756073127297, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_UiScaleMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338826756073127297, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338826756073127297, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_ReferenceResolution.x
+      value: 800
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338826756073127297, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_ReferenceResolution.y
+      value: 1080
       objectReference: {fileID: 0}
     - target: {fileID: 5553256702571043931, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5553256702571043931, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5553256702571043931, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -223
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5811774233623738321, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5811774233623738321, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 5811774233623738321, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 71
+      value: -103
       objectReference: {fileID: 0}
     - target: {fileID: 6616829230235096290, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_Pivot.x
