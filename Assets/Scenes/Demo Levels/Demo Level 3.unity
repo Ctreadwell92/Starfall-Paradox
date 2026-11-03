@@ -684,6 +684,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e18875214ecdcf44a1fb6163b367825, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  slowMotionScale: 0.15
+  slowMotionInDuration: 0.15
+  slowMotionHoldDuration: 0.3
+  slowMotionOutDuration: 3
   targetsToHit: 1
 --- !u!1 &1068464434
 GameObject:
@@ -1224,6 +1228,46 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerCannon
       objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].x
+      value: -15.391394
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].y
+      value: -4.1930223
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].x
+      value: -15.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].y
+      value: -3.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[2].x
+      value: -14.748606
+      objectReference: {fileID: 0}
+    - target: {fileID: 4464518413799831043, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[2].y
+      value: -4.1930223
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].x
+      value: -15.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[0].y
+      value: -6.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].x
+      value: -15.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 4890472885037634081, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
+      propertyPath: m_Positions.Array.data[1].y
+      value: -3.81
+      objectReference: {fileID: 0}
     - target: {fileID: 4967137872005719327, guid: 7abd7e2dd46fbcc4cb47c8fcc496c36e, type: 3}
       propertyPath: shotCounter
       value: 
@@ -1354,6 +1398,66 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 188596371839152814, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3755869586200475501, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3755869586200475501, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4583907352938041904, guid: c765e416cbdaea2448da0551796063b8, type: 3}
+    - target: {fileID: 3755869586200475501, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReloadCurrentLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3786474165395391080, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3786474165395391080, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4583907352938041904, guid: c765e416cbdaea2448da0551796063b8, type: 3}
+    - target: {fileID: 3786474165395391080, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadMainMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3808989274571298810, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -35
+      objectReference: {fileID: 0}
+    - target: {fileID: 5397262453194564490, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5553256702571043931, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5553256702571043931, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5553256702571043931, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -223
+      objectReference: {fileID: 0}
+    - target: {fileID: 5811774233623738321, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5811774233623738321, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5811774233623738321, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 108
+      objectReference: {fileID: 0}
     - target: {fileID: 6616829230235096290, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1438,7 +1542,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelCanvas
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1150932090847196767, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+    - {fileID: 2879065466162517154, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
+    - {fileID: 3733353993452954272, guid: 56d391684b2ab3549bf0ae935191581b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
