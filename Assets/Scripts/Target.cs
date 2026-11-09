@@ -7,6 +7,8 @@ public class Target : MonoBehaviour
 
     private bool isDead = false;
 
+    private const int ENEMY_DEFEAT_SCORE = 1000;
+
     // When hit by bullet, explode
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -26,6 +28,12 @@ public class Target : MonoBehaviour
             return;
 
         isDead = true;
+
+        // Award points for defeating the enemy.
+        if (GameManager_UI.Instance != null)
+        {
+            GameManager_UI.Instance.AddScore(ENEMY_DEFEAT_SCORE);
+        }
 
         GameManager gameMan =
             FindAnyObjectByType<GameManager>();

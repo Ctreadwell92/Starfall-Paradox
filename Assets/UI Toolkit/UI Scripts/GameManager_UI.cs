@@ -7,12 +7,15 @@ public class GameManager_UI : MonoBehaviour
     public bool IsGameOver { get; private set; } = false;
     public int CurrentLevel { get; private set; } = 1;
 
-
     [SerializeField] private SO_GameInfo gameInfo;
+
     int bulletsFired = 0;
     bool wonGame = false;
 
+    // Scoring
+    public int CurrentScore => gameInfo.Score;
 
+    public Action<int> OnScoreChanged;
     public Action<bool> OnGameOver;
 
     void Awake()
@@ -22,6 +25,8 @@ public class GameManager_UI : MonoBehaviour
 
     void Start()
     {
+        ResetScore();
+
         int numberOfTargets = GameObject.FindGameObjectsWithTag("Target").Length;
         gameInfo.TargetsToHit = numberOfTargets;
     }
@@ -37,13 +42,40 @@ public class GameManager_UI : MonoBehaviour
         {
             ReduceAmmoCount();
         }
+
+        // Temporary. Will be removed.
+        if (Input.GetKeyDown(KeyCode.S))
+        {
+            AddScore(100);
+        }
     }
+
+    // Scoring system - Jordan Thomas
+    public void AddScore(int points)
+    {
+        if (points <= 0)
+            return;
+
+        gameInfo.Score += points;
+
+        Debug.Log("Current Score: " + gameInfo.Score);
+
+        OnScoreChanged?.Invoke(gameInfo.Score);
+    }
+
+    public void ResetScore()
+    {
+        gameInfo.Score = 0;
+
+        OnScoreChanged?.Invoke(gameInfo.Score);
+    }
+    // Scoring system - Jordan Thomas
+
 
     public void ReduceTargetCount()
     {
         gameInfo.TargetsToHit--;
         CheckGameOver();
-
     }
 
     public void ReduceAmmoCount()

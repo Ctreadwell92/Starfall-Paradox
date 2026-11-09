@@ -8,4 +8,5 @@ public class SO_GameInfo : ScriptableObject
     public int CurrentAmmoCount = 3;
     public int TotalAmmoAmount = 3;
 
+    public int Score = 0;
 }
