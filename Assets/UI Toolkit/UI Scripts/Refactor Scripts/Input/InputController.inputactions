@@ -1,0 +1,57 @@
+{
+    "version": 1,
+    "name": "InputController",
+    "maps": [
+        {
+            "name": "PlayerCannon",
+            "id": "0f4e1452-99f3-497b-83e4-97d9bf159bf2",
+            "actions": [
+                {
+                    "name": "Aim",
+                    "type": "Button",
+                    "id": "38a8b03c-3922-4527-96e9-fe7ce2888591",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "SwitchAmmoType",
+                    "type": "Button",
+                    "id": "b417251d-5c37-4a54-b4bd-22e120e0bd29",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "7a28e768-328a-4b6b-b276-2de3fcc498bb",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Aim",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2ce114bb-78eb-4bc4-ad19-9e78f3efabd2",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SwitchAmmoType",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

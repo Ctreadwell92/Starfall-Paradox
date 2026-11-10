@@ -26,4 +26,19 @@
             </Bindings>
         </ui:Label>
     </ui:VisualElement>
+    <ui:VisualElement name="ProgressBarContainer" style="flex-grow: 1; bottom: 21px; left: 23px; justify-content: space-between; position: absolute; align-self: stretch; width: 480px; height: 67px;">
+        <ui:ProgressBar value="0" title="" low-value="0" high-value="1" data-source-type="" data-source-path="">
+            <Bindings>
+                <ui:DataBinding property="value" data-source-type="CannonLogic, Assembly-CSharp" data-source-path="PowerPercentage" binding-mode="ToTarget" update-trigger="EveryUpdate" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
+            </Bindings>
+        </ui:ProgressBar>
+    </ui:VisualElement>
+    <ui:VisualElement name="ScoreContainer" style="flex-grow: 1; flex-direction: row; position: absolute; top: 980px; right: 51px; left: 1596px; height: 62px;">
+        <ui:Label text="Score" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;"/>
+        <ui:Label text="0" name="TargetLeftCount" data-source-path="" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;">
+            <Bindings>
+                <ui:DataBinding property="text" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" data-source-path="Score" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
+    </ui:VisualElement>
 </ui:UXML>
