@@ -34,6 +34,9 @@ public class DestructibleObject : MonoBehaviour
     [SerializeField] private Color damagedColor = new Color(1f, 0.85f, 0.85f, 1f);
     [SerializeField] private Color heavilyDamagedColor = new Color(1f, 0.65f, 0.65f, 1f);
 
+    private const int DAMAGE_SCORE = 100;
+    private const int DESTRUCTION_SCORE = 500;
+
     private float lastHitTime = -999f;
 
     private bool isDestroyed = false;
@@ -93,6 +96,11 @@ public class DestructibleObject : MonoBehaviour
 
         lastHitTime = Time.time;
         currentDurability -= damage;
+
+        if (GameManager_UI.Instance != null)
+        {
+            GameManager_UI.Instance.AddScore(DAMAGE_SCORE);
+        }
 
         if (currentDurability < 0)
         {
@@ -161,6 +169,11 @@ public class DestructibleObject : MonoBehaviour
             return;
 
         isDestroyed = true;
+
+        if (GameManager_UI.Instance != null)
+        {
+            GameManager_UI.Instance.AddScore(DESTRUCTION_SCORE);
+        }
 
         if (destructionEffect != null)
         {

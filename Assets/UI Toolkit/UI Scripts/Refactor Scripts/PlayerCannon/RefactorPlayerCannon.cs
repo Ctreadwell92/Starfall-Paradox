@@ -357,6 +357,26 @@ public class RefactorPlayerCannon : MonoBehaviour
             }
         }
 
+        // Update the GameManager with the current ammo amount - Treadwell
+        int currentAmmoAmount = 0;
+        switch (currentShot)
+        {
+            case (ShotType.Normal):
+                currentAmmoAmount = ammoNormal;
+                break;
+            case (ShotType.Triple):
+                currentAmmoAmount = ammoTriple;
+                break;
+            case (ShotType.Bomb):
+                currentAmmoAmount = ammoBomb;
+                break;
+            case (ShotType.Giant):
+                currentAmmoAmount = ammoGiant;
+                break;
+            case (ShotType.Vortex):
+                currentAmmoAmount = ammoVortex;
+                break;
+        }
 
 
         // If out of ammo, trigger the game over stuff

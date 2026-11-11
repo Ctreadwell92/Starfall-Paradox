@@ -3,7 +3,9 @@ using UnityEngine;
 
 public class CannonLogic : MonoBehaviour
 {
+    private const float MINIMUM_TRAJECTORY = 1.3f;
     [SerializeField] private SO_RuntimeUIDisplayInfo gameInfo;
+    [SerializeField] private ArrowRenderer arrow;
     [SerializeField] private Transform projectileSpawnLocation;
     [SerializeField] private Transform cannonTransform;
     [SerializeField] private float forceMultiplier = 200.0f;
@@ -15,6 +17,7 @@ public class CannonLogic : MonoBehaviour
     [SerializeField] private float maxDrawDistance = 6;
     [SerializeField] private float arrowLengthMult = 0.5f;
     [SerializeField] private float arrowStartLength = 1;
+
 
 
     private Vector3 trajectoryStartPos = Vector3.zero;
@@ -48,7 +51,7 @@ public class CannonLogic : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             isSlowMode = !isSlowMode;
-        }
+    }
 
         if (isSlowMode)
         {
@@ -168,6 +171,7 @@ public class CannonLogic : MonoBehaviour
 
         cannonTransform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
+
     float GetRangePercentage(Vector3 trajectory)
     {
         // Between range of  0 to 1, but based on MINIMUM_TRAJECTORY and maxDrawDistance, the range percentage is calculated.

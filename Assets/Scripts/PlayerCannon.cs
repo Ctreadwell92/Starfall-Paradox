@@ -110,10 +110,6 @@ public class PlayerCannon : MonoBehaviour
 
         // Update the ammo display at the start of the game - Treadwell
         UpdateAmmo();
-        if (GameManager_UI.Instance != null)
-        {
-            GameManager_UI.Instance.UpdatedTotalAmmoAmount(TotalAmmo());
-        }
     }
 
     // Update is called once per frame
@@ -428,12 +424,6 @@ public class PlayerCannon : MonoBehaviour
             case (ShotType.Vortex):
                 currentAmmoAmount = ammoVortex;
                 break;
-        }
-        if (GameManager_UI.Instance != null)
-        {
-            GameManager_UI.Instance.ChangeAmmoType(currentShot);
-            GameManager_UI.Instance.UpdateCurrentAmmoAmount(currentAmmoAmount);
-
         }
 
 

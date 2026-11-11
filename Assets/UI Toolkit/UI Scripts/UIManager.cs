@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -23,28 +24,40 @@ public class UIManager : MonoBehaviour
     [SerializeField] private PanelRenderer winScreen;
     [SerializeField] private PanelRenderer loseScreen;
 
+    [Space]
+    [Header("Debug Config")]
+    [SerializeField] private bool EnableDebugKeyboard = true;
+
     private GameManager_UI gameManager;
-
-
 
     void Start()
     {
-        gameManager = GameManager_UI.Instance;
-        gameManager.OnGameOver += HandleGameOver;
-        if (PauseManager.Instance != null)
-        {
-            PauseManager.Instance.OnIsPausedChanged += HandlePauseStateChanged;
-        }
-
         // Disable all UI screens at the start of the game
         pauseScreen.gameObject.SetActive(false);
         winScreen.gameObject.SetActive(false);
         loseScreen.gameObject.SetActive(false);
     }
 
-    // Test Input for UI screens
+    private void OnEnable()
+    {
+        StartCoroutine(SubscribeToGameManagerEvents());
+    }
+
+    private IEnumerator SubscribeToGameManagerEvents()
+    {
+        yield return new WaitUntil(() => GameManager_UI.Instance != null);
+        gameManager = GameManager_UI.Instance;
+        gameManager.OnGameOver += HandleGameOver;
+        if (PauseManager.Instance != null)
+        {
+            PauseManager.Instance.OnIsPausedChanged += HandlePauseStateChanged;
+        }
+    }
+
     void Update()
     {
+        if (!EnableDebugKeyboard) return;
+
         if (Input.GetKeyDown(KeyCode.P))
         {
             ChangeUIScreen(UIScreenType.Type_Pause);
@@ -65,7 +78,6 @@ public class UIManager : MonoBehaviour
             PauseManager.Instance.SetPaused(false);
         }
     }
-
 
     private void OnDisable()
     {

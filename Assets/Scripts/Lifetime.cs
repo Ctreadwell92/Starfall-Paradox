@@ -33,7 +33,7 @@ public class Lifetime : MonoBehaviour
         GameManager_UI gameManager = GameManager_UI.Instance;
         if (gameManager != null)
         {
-            gameManager.IncreaseBulletsFire();
+            gameManager.IncreaseBulletsDestoryed();
         }
     }
 }

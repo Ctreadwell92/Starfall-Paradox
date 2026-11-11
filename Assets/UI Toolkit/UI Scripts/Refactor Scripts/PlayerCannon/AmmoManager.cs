@@ -76,6 +76,7 @@ public class AmmoManager : MonoBehaviour
         // Wait for a frame to ensure InputManager is initialized before subscribing
         StartCoroutine(SubscribeToInputManager());
 
+
     }
 
     private IEnumerator SubscribeToInputManager()
