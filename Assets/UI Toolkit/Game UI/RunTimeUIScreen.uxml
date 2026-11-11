@@ -1,32 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Game%20UI/Styles/text_front.uss?fileID=7433441132597879392&amp;guid=84682a420b3add44da527790c6077764&amp;type=3#text_front"/>
-<<<<<<< Updated upstream:Assets/UI Toolkit/Game UI/GameInfoUI.uxml
-    <ui:VisualElement name="Container" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: auto; bottom: auto; height: 101px; width: 298px; flex-direction: column; align-self: auto; justify-content: space-evenly;">
-        <ui:VisualElement name="AmmoTypeContainer" style="flex-grow: 1; flex-direction: row;">
-            <ui:Label text="Ammo Type:" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;"/>
-            <ui:Label name="AmmoType" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;">
-                <Bindings>
-                    <ui:DataBinding property="text" data-source-path="CurrentType" binding-mode="ToTarget"/>
-                </Bindings>
-            </ui:Label>
-        </ui:VisualElement>
-        <ui:VisualElement name="AmmoCountContainer" style="flex-grow: 1; flex-direction: row;">
-            <ui:Label text="Ammo Left:" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;"/>
-            <ui:Label text="3" name="AmmoLeftCount" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;">
-                <Bindings>
-                    <ui:DataBinding property="text" data-source-path="CurrentAmmoCount" binding-mode="ToTarget"/>
-                </Bindings>
-            </ui:Label>
-        </ui:VisualElement>
-    </ui:VisualElement>
-    <ui:VisualElement name="TargetLeftContainer" style="flex-grow: 1; flex-direction: row; position: absolute; top: 0; right: 878px; left: 40%; height: 62px;">
-        <ui:Label text="Target Left:" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;"/>
-        <ui:Label text="0" name="TargetLeftCount" data-source-path="" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;">
-            <Bindings>
-                <ui:DataBinding property="text" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" data-source-path="TargetsToHit" binding-mode="ToTarget"/>
-            </Bindings>
-        </ui:Label>
-=======
     <ui:VisualElement name="ProgressBarContainer" style="flex-grow: 1; bottom: 21px; left: 23px; justify-content: space-between; position: absolute; align-self: stretch; width: 480px; height: 67px;">
         <ui:ProgressBar value="0" title="" low-value="0" high-value="1" data-source-type="" data-source-path="">
             <Bindings>
@@ -65,7 +38,6 @@
                 </Bindings>
             </ui:Label>
         </ui:VisualElement>
->>>>>>> Stashed changes:Assets/UI Toolkit/Game UI/RunTimeUIScreen.uxml
     </ui:VisualElement>
     <ui:VisualElement name="ProgressBarContainer" style="flex-grow: 1; bottom: 21px; left: 23px; justify-content: space-between; position: absolute; align-self: stretch; width: 480px; height: 67px;">
         <ui:ProgressBar value="0" title="" low-value="0" high-value="1" data-source-type="" data-source-path="">
@@ -73,13 +45,5 @@
                 <ui:DataBinding property="value" data-source-type="CannonLogic, Assembly-CSharp" data-source-path="PowerPercentage" binding-mode="ToTarget" update-trigger="EveryUpdate" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
             </Bindings>
         </ui:ProgressBar>
-    </ui:VisualElement>
-    <ui:VisualElement name="ScoreContainer" style="flex-grow: 1; flex-direction: row; position: absolute; top: 980px; right: 51px; left: 1596px; height: 62px;">
-        <ui:Label text="Score" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;"/>
-        <ui:Label text="0" name="TargetLeftCount" data-source-path="" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;">
-            <Bindings>
-                <ui:DataBinding property="text" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" data-source-path="Score" binding-mode="ToTarget"/>
-            </Bindings>
-        </ui:Label>
     </ui:VisualElement>
 </ui:UXML>
