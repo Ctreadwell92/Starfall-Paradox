@@ -1,5 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI%20Toolkit/Game%20UI/Styles/text_front.uss?fileID=7433441132597879392&amp;guid=84682a420b3add44da527790c6077764&amp;type=3#text_front"/>
+<<<<<<< Updated upstream:Assets/UI Toolkit/Game UI/GameInfoUI.uxml
     <ui:VisualElement name="Container" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: auto; bottom: auto; height: 101px; width: 298px; flex-direction: column; align-self: auto; justify-content: space-evenly;">
         <ui:VisualElement name="AmmoTypeContainer" style="flex-grow: 1; flex-direction: row;">
             <ui:Label text="Ammo Type:" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px;"/>
@@ -25,5 +26,45 @@
                 <ui:DataBinding property="text" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" data-source-path="TargetsToHit" binding-mode="ToTarget"/>
             </Bindings>
         </ui:Label>
+=======
+    <ui:VisualElement name="ProgressBarContainer" style="flex-grow: 1; bottom: 21px; left: 23px; justify-content: space-between; position: absolute; align-self: stretch; width: 480px; height: 67px;">
+        <ui:ProgressBar value="0" title="" low-value="0" high-value="1" data-source-type="" data-source-path="">
+            <Bindings>
+                <ui:DataBinding property="value" data-source-type="CannonLogic, Assembly-CSharp" data-source-path="PowerPercentage" binding-mode="ToTarget" update-trigger="EveryUpdate" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
+            </Bindings>
+        </ui:ProgressBar>
+    </ui:VisualElement>
+    <ui:VisualElement name="ScoreContainer" style="flex-grow: 1; flex-direction: row; position: absolute; top: 25px; right: 811px; left: 605px; height: 100px; justify-content: space-between; align-items: center;">
+        <ui:VisualElement style="flex-grow: 1; position: absolute; right: -117px; top: -18px; left: 12px; bottom: -83px; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Neon%20Cyan%20Sci-Fi%20HUD%20Panels.png?fileID=6764949070653709342&amp;guid=09f7b6693d0ba0f4783c3cfa9809d668&amp;type=3#Neon Cyan Sci-Fi HUD Panels_0&quot;);">
+            <ui:Label text="0" name="TargetLeftCount" data-source-path="" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px; position: absolute; height: auto; width: auto; top: 0; left: 0; right: 0; bottom: 0; padding-top: 60px; padding-bottom: 44px;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" data-source-path="Score" binding-mode="ToTarget"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="TargetLeftContainer" style="flex-grow: 1; flex-direction: row; position: absolute; top: 180px; right: 845px; left: 762px; height: 62px; align-items: stretch; justify-content: center;">
+        <ui:VisualElement style="flex-grow: 1; position: absolute; right: 0; bottom: 0; left: 0; top: 0; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Neon%20Cyan%20Sci-Fi%20HUD%20Panels.png?fileID=-6638704055712364491&amp;guid=09f7b6693d0ba0f4783c3cfa9809d668&amp;type=3#Neon Cyan Sci-Fi HUD Panels_1&quot;);">
+            <ui:Label text="0" name="TargetLeftCount" data-source-path="" class="text_front" style="-unity-text-auto-size: best-fit 10px 100px; position: absolute; right: 0; bottom: 0; left: 0; top: 0; padding-left: 199px; padding-top: 6px; padding-bottom: 16px; padding-right: 10px;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo" data-source-path="TargetsToHit" binding-mode="ToTarget"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="AmmoInfoDisplay" style="flex-grow: 1; bottom: -25px; right: -20px; position: absolute; height: 174px; width: 475px; justify-content: space-between; align-items: stretch; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Neon%20Cyan%20Sci-Fi%20HUD%20Panels.png?fileID=-2488575012813306016&amp;guid=09f7b6693d0ba0f4783c3cfa9809d668&amp;type=3#Neon Cyan Sci-Fi HUD Panels_3&quot;); align-self: stretch;">
+        <ui:VisualElement name="AmmoTypeContainer" style="flex-grow: 1; flex-direction: column; position: absolute; flex-shrink: 1; -unity-text-auto-size: best-fit 7px 100px; justify-content: space-between; align-items: stretch; align-self: center; right: 34px; bottom: 19px; top: 27px; left: 296px; margin-bottom: 5px; margin-top: 4px; padding-top: 0; padding-bottom: 0; padding-left: 3px; margin-right: 15px; margin-left: 10px;">
+            <ui:Label name="AmmoType" text="Normal" class="text_front" style="padding-top: 2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-right: 27px; padding-bottom: 0; padding-left: 10px; font-size: 32px;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-path="CurrentType" binding-mode="ToTarget" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
+                </Bindings>
+            </ui:Label>
+            <ui:Label text="3" name="AmmoLeftCount" class="text_front" style="padding-top: 17px; margin-top: 0; padding-bottom: 4px; margin-right: 6px; margin-bottom: 0; margin-left: 0; padding-right: 13px; padding-left: 1px; font-size: 36px;">
+                <Bindings>
+                    <ui:DataBinding property="text" data-source-path="CurrentAmmoCount" binding-mode="ToTarget" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+>>>>>>> Stashed changes:Assets/UI Toolkit/Game UI/RunTimeUIScreen.uxml
     </ui:VisualElement>
 </ui:UXML>

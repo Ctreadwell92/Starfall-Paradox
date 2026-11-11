@@ -1,0 +1,239 @@
+using System.Collections;
+using UnityEngine;
+
+public class CannonLogic : MonoBehaviour
+{
+    [SerializeField] private SO_RuntimeUIDisplayInfo gameInfo;
+    [SerializeField] private Transform projectileSpawnLocation;
+    [SerializeField] private Transform cannonTransform;
+    [SerializeField] private float forceMultiplier = 200.0f;
+
+
+
+    private const float MINIMUM_TRAJECTORY = 1.3f;
+    [SerializeField] private ArrowRenderer arrow;
+    [SerializeField] private float maxDrawDistance = 6;
+    [SerializeField] private float arrowLengthMult = 0.5f;
+    [SerializeField] private float arrowStartLength = 1;
+
+
+    private Vector3 trajectoryStartPos = Vector3.zero;
+    private float powerPercentage = 0.0f;
+    private bool isAiming = false;
+    bool isSlowMode = false;
+
+
+
+    void Start()
+    {
+
+        if (arrow == null) arrow = ReturnComponentFromHierarchy<ArrowRenderer>(transform.parent.gameObject);
+        SetPowerPercentage(0.0f);
+
+    }
+
+    void Update()
+    {
+        if (IsGameCodeStopped())
+        {
+            // TODO: Runs every frame need to create an Event in PauseManager to trigger when the game is paused or game over to reset the variable to default. - Treadwell
+            arrow.gameObject.SetActive(false);
+            gameInfo.PowerPercentage = 0.0f;
+            return;
+
+        }
+        AimingArrow();
+
+        // DEBIUG - DELETE LATER
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            isSlowMode = !isSlowMode;
+        }
+
+        if (isSlowMode)
+        {
+            Time.timeScale = 0.3f;
+
+        }
+        else
+        {
+            Time.timeScale = 1.0f;
+
+        }
+    }
+
+    // BASE LOGIC FOR INPUT HANDLING (REFATOR)
+    bool IsGameCodeStopped()
+    {
+        if (PauseManager.Instance == null || GameManager_UI.Instance == null) return true;
+        if (PauseManager.Instance.IsPaused || GameManager_UI.Instance.IsGameOver) return true;
+        return false;
+    }
+
+    private void HandleHoldAimmingShot()
+    {
+        if (IsGameCodeStopped()) return;
+
+        isAiming = true;
+        trajectoryStartPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        trajectoryStartPos.z = 0.0f;
+    }
+
+    private void HandleReleaseFireShot()
+    {
+        isAiming = false;
+        arrow.gameObject.SetActive(false);
+
+        if (IsGameCodeStopped()) return;
+        // Issue: Fire Even when the Minimum trajectory is not met.
+        FireProjectile();
+        gameInfo.PowerPercentage = 0.0f;
+
+    }
+
+
+    // FIRE PROJECTILE LOGIC
+    void FireProjectile()
+    {
+        if (IsGameCodeStopped()) return;
+        Vector3 trajectory = Vector3.zero;
+        CalculateTrajectory(out trajectory);
+        if (!DoesMeetMin_(trajectory)) return;
+        if (!DoesHaveAmmo()) return;
+
+
+        Vector2 applyForce = projectileSpawnLocation.right * forceMultiplier;
+        SpawnProjectile()?.Launch(applyForce, powerPercentage);
+    }
+    void CalculateTrajectory(out Vector3 trajectory)
+    {
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        trajectory = trajectoryStartPos - mousePos;
+        trajectory.z = 0.0f;
+    }
+    bool DoesMeetMin_(Vector3 trajectory)
+    {
+        return (trajectory.magnitude >= MINIMUM_TRAJECTORY);
+    }
+    bool DoesHaveAmmo()
+    {
+        if (AmmoManager.Instance == null)
+        {
+            Debug.LogError("AmmoManager instance is null. Ensure that AmmoManager is initialized before checking ammo.");
+            return false;
+        }
+        if (AmmoManager.Instance.GetCurrentAmmoCount() <= 0)
+        {
+            Debug.Log("No ammo left for the current shot type.");
+            return false;
+        }
+        AmmoManager.Instance.ConsumeAmmo();
+        return true;
+    }
+    IProjectile SpawnProjectile()
+    {
+        GameObject currentAmmoPrefab = AmmoManager.Instance.GetCurrentAmmoPrefab();
+        IProjectile newBullet = Instantiate(currentAmmoPrefab, projectileSpawnLocation.position, Quaternion.identity)?.GetComponent<IProjectile>();
+        return newBullet;
+    }
+
+    // RENDER ARROW CALCULATION (REFATOR)
+    void AimingArrow()
+    {
+        if (isAiming)
+        {
+
+            Vector3 trajectory = Vector3.zero;
+            CalculateTrajectory(out trajectory);
+            arrow.gameObject.SetActive(DoesMeetMin_(trajectory));
+            if (!DoesMeetMin_(trajectory)) { return; }
+
+            trajectory = Vector3.ClampMagnitude(trajectory, maxDrawDistance);
+            RotateCannonToward_(trajectory);
+
+            SetPowerPercentage(GetRangePercentage(trajectory));
+
+            // Point the arrow trajectory as well
+            arrow.vector = (trajectory * arrowLengthMult) + (trajectory.normalized * arrowStartLength);
+            arrow.RenderArrow();
+
+
+        }
+    }
+    void RotateCannonToward_(Vector3 trajectory)
+    {
+        if (cannonTransform == null) return;
+
+        float angle = Mathf.Atan2(trajectory.y, trajectory.x) * Mathf.Rad2Deg;
+
+        cannonTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+    float GetRangePercentage(Vector3 trajectory)
+    {
+        // Between range of  0 to 1, but based on MINIMUM_TRAJECTORY and maxDrawDistance, the range percentage is calculated.
+
+        float rangePercentage = Mathf.Clamp01((trajectory.magnitude - MINIMUM_TRAJECTORY) / (maxDrawDistance - MINIMUM_TRAJECTORY));
+        return rangePercentage;
+    }
+    private float SetPowerPercentage(float percentage)
+    {
+        powerPercentage = percentage;
+        gameInfo.PowerPercentage = powerPercentage;
+        return gameInfo.PowerPercentage;
+    }
+
+    // Event Trigger Subscriptions
+    private void OnEnable()
+    {
+
+
+        StartCoroutine(WaitForInputManager());
+
+        if (arrow == null) arrow = ReturnComponentFromHierarchy<ArrowRenderer>(transform.parent.gameObject);
+        arrow.gameObject.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        InputManager inputManager = InputManager.Instance;
+        if (inputManager != null)
+        {
+            inputManager.OnReleaseFireShot -= HandleReleaseFireShot;
+            inputManager.OnHoldAimmingShot -= HandleHoldAimmingShot;
+        }
+        arrow = null;
+
+    }
+
+    private IEnumerator WaitForInputManager()
+    {
+        while (InputManager.Instance == null)
+        {
+            yield return null; // Wait for the next frame
+        }
+        InputManager.Instance.OnReleaseFireShot += HandleReleaseFireShot;
+        InputManager.Instance.OnHoldAimmingShot += HandleHoldAimmingShot;
+    }
+
+    // TODO: Make into a static Generic Debug Function might come in handy for finding where a component is located in a hierarchy of objects. - Treadwell
+    T ReturnComponentFromHierarchy<T>(GameObject obj) where T : Component
+    {
+        T component = obj.GetComponent<T>();
+        if (component != null)
+        {
+            return component;
+        }
+        component = obj.GetComponentInChildren<T>(true);
+        if (component != null)
+        {
+            return component;
+        }
+        component = obj.GetComponentInParent<T>(true);
+        if (component != null)
+        {
+            return component;
+        }
+        Debug.LogError($"Component of type {typeof(T).Name} not found in hierarchy of {obj.name}.");
+        return null;
+    }
+}

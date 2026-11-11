@@ -2,5 +2,11 @@
 
 .text_front {
     color: rgb(255, 255, 255);
+    -unity-text-auto-size: none;
+    flex-grow: 1;
+    justify-content: space-around;
+    align-self: stretch;
+    -unity-text-align: upper-center;
     -unity-font-style: bold;
+    font-size: 37px;
 }
