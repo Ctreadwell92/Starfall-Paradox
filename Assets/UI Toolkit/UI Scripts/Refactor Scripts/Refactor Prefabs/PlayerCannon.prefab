@@ -208,6 +208,8 @@ MonoBehaviour:
   gameInfo: {fileID: 11400000, guid: b737f3f8bb3f467478f0a7fe78d74a88, type: 2}
   arrow: {fileID: 0}
   projectileSpawnLocation: {fileID: 8697454654482283267}
+  cannonTransform: {fileID: 0}
+  forceMultiplier: 200
   maxDrawDistance: 6
   arrowLengthMult: 0.5
   arrowStartLength: 1

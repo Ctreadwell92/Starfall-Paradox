@@ -12,8 +12,6 @@ public class CannonLogic : MonoBehaviour
 
 
 
-    private const float MINIMUM_TRAJECTORY = 1.3f;
-    [SerializeField] private ArrowRenderer arrow;
     [SerializeField] private float maxDrawDistance = 6;
     [SerializeField] private float arrowLengthMult = 0.5f;
     [SerializeField] private float arrowStartLength = 1;
@@ -51,7 +49,7 @@ public class CannonLogic : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             isSlowMode = !isSlowMode;
-    }
+        }
 
         if (isSlowMode)
         {

@@ -48,8 +48,7 @@ public class GameManager_UI : MonoBehaviour
         }
     }
 
-<<<<<<< Updated upstream
-=======
+
     // Scoring system - Jordan Thomas
     public void AddScore(int points)
     {
@@ -76,34 +75,6 @@ public class GameManager_UI : MonoBehaviour
         bulletsFired++;
         CheckGameOver();
     }
-
->>>>>>> Stashed changes
-    public void ReduceTargetCount()
-    {
-        if (points <= 0)
-            return;
-
-        gameInfo.Score += points;
-
-        Debug.Log("Current Score: " + gameInfo.Score);
-
-        OnScoreChanged?.Invoke(gameInfo.Score);
-    }
-
-    public void ResetScore()
-    {
-        gameInfo.Score = 0;
-
-        OnScoreChanged?.Invoke(gameInfo.Score);
-        CurrentLevel++;
-    }
-
-    public void IncreaseBulletsDestoryed()
-    {
-        bulletsFired++;
-        CheckGameOver();
-    }
-    // Scoring system - Jordan Thomas
 
 
     public void ReduceTargetCount()
