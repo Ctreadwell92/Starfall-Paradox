@@ -677,6 +677,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e18875214ecdcf44a1fb6163b367825, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  slowMotionScale: 0.15
+  slowMotionInDuration: 0.5
+  slowMotionHoldDuration: 0.3
+  slowMotionOutDuration: 3
   targetsToHit: 1
 --- !u!1001 &1031649162
 PrefabInstance:
@@ -902,6 +906,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3424914459227244116, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7960281499971942075, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8339521152980290549, guid: 596e254278a39f1489299ed6b2866c03, type: 3}

@@ -130,7 +130,7 @@ public class AmmoManager : MonoBehaviour
 
     void SetSO_GameInfo(Ammo ammo)
     {
-        gameInfo.CurrentType = currentShotType;
+        gameInfo.CurrentProjectileType = currentShotType;
         gameInfo.CurrentAmmoCount = GetCurrentAmmoCount();
         gameInfo.TotalAmmoAmount = GetTotalAmmoCount();
     }

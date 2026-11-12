@@ -717,6 +717,7 @@ MonoBehaviour:
   pauseScreen: {fileID: 2802700264665355962}
   winScreen: {fileID: 7292559837463183662}
   loseScreen: {fileID: 2640068069990224257}
+  EnableDebugKeyboard: 1
 --- !u!1 &6388226806826053202
 GameObject:
   m_ObjectHideFlags: 0
@@ -1077,6 +1078,10 @@ PrefabInstance:
     - target: {fileID: 5270653211505476788, guid: ec7a4c6c9ad6aed45b60aa96b7ebef86, type: 3}
       propertyPath: m_Name
       value: AmmoManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5270653211505476788, guid: ec7a4c6c9ad6aed45b60aa96b7ebef86, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -44,13 +44,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c620304fbb5bef047b2fedfacf7e896e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoManager
+  gameInfo: {fileID: 11400000, guid: b737f3f8bb3f467478f0a7fe78d74a88, type: 2}
   currentShotType: 0
-  ammoCounts:
+  ammoDictionary:
   - key: 0
-    value: 3
-  - key: 1
-    value: 1
+    value:
+      shotType: 0
+      projectilePrefab: {fileID: 0}
+      currentAmmoCount: 2
+      statedAmmoCount: 2
   - key: 2
-    value: 1
+    value:
+      shotType: 0
+      projectilePrefab: {fileID: 0}
+      currentAmmoCount: 2
+      statedAmmoCount: 2
+  - key: 3
+    value:
+      shotType: 0
+      projectilePrefab: {fileID: 0}
+      currentAmmoCount: 2
+      statedAmmoCount: 2
   - key: 4
-    value: 1
+    value:
+      shotType: 0
+      projectilePrefab: {fileID: 0}
+      currentAmmoCount: 2
+      statedAmmoCount: 2

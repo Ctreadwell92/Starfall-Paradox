@@ -4,7 +4,7 @@ using UnityEngine;
 public class SO_RuntimeUIDisplayInfo : ScriptableObject
 {
     public int TargetsToHit = 3;
-    public ShotType CurrentType = ShotType.Triple;
+    public ShotType CurrentProjectileType = ShotType.Triple;
     public int CurrentAmmoCount = 3;
     public int TotalAmmoAmount = 3;
     public float PowerPercentage = 0.0f;

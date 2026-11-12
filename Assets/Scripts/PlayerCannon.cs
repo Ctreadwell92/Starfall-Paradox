@@ -13,6 +13,9 @@ public enum ShotType
 public class PlayerCannon : MonoBehaviour
 {
 
+    // UI Scriptable Object that is used to display runtime UI information - Treadwell
+    [SerializeField] private SO_RuntimeUIDisplayInfo ui_Display;
+
     // Bullet types
     public ShotType currentShot = ShotType.Normal;
 
@@ -107,6 +110,9 @@ public class PlayerCannon : MonoBehaviour
         {
             Debug.LogWarning("The player cannon does not have an ArrowRenderer object to display its trajectory!");
         }
+
+        // Set total ammo amount in ScriptableObject for GameManager_UI can have the lose condition - Treadwell
+        ui_Display.TotalAmmoAmount = TotalAmmo();
 
         // Update the ammo display at the start of the game - Treadwell
         UpdateAmmo();
@@ -378,32 +384,35 @@ public class PlayerCannon : MonoBehaviour
     private void UpdateAmmo()
     {
         // update the "equipped" text
-        if (equippedText != null && shotCounter != null)
-        {
-            switch (currentShot)
-            {
-                case (ShotType.Normal):
-                    equippedText.text = "Equipped: Normal";
-                    shotCounter.text = "Ammo: " + ammoNormal;
-                    break;
-                case (ShotType.Triple):
-                    equippedText.text = "Equipped: Triple";
-                    shotCounter.text = "Ammo: " + ammoTriple;
-                    break;
-                case (ShotType.Bomb):
-                    equippedText.text = "Equipped: Bomb";
-                    shotCounter.text = "Ammo: " + ammoBomb;
-                    break;
-                case (ShotType.Giant):
-                    equippedText.text = "Equipped: Giant";
-                    shotCounter.text = "Ammo: " + ammoGiant;
-                    break;
-                case (ShotType.Vortex):
-                    equippedText.text = "Equipped: Vortex";
-                    shotCounter.text = "Ammo: " + ammoVortex;
-                    break;
-            }
-        }
+        // No Longer needed since the UI is now handled by the ui_Display scriptable object - Treadwell
+        //if (equippedText != null && shotCounter != null)
+        //{
+        //    switch (currentShot)
+        //    {
+        //        case (ShotType.Normal):
+        //            equippedText.text = "Equipped: Normal";
+        //            shotCounter.text = "Ammo: " + ammoNormal;
+        //            break;
+        //        case (ShotType.Triple):
+        //            equippedText.text = "Equipped: Triple";
+        //            shotCounter.text = "Ammo: " + ammoTriple;
+        //            break;
+        //        case (ShotType.Bomb):
+        //            equippedText.text = "Equipped: Bomb";
+        //            shotCounter.text = "Ammo: " + ammoBomb;
+        //            break;
+        //        case (ShotType.Giant):
+        //            equippedText.text = "Equipped: Giant";
+        //            shotCounter.text = "Ammo: " + ammoGiant;
+        //            break;
+        //        case (ShotType.Vortex):
+        //            equippedText.text = "Equipped: Vortex";
+        //            shotCounter.text = "Ammo: " + ammoVortex;
+        //            break;
+        //    }
+        //}
+
+        ui_Display.CurrentProjectileType = currentShot;
 
         // Update the GameManager with the current ammo amount - Treadwell
         int currentAmmoAmount = 0;
@@ -425,7 +434,8 @@ public class PlayerCannon : MonoBehaviour
                 currentAmmoAmount = ammoVortex;
                 break;
         }
-
+        // Update the ScriptableObject with the current ammo amount - Treadwell
+        ui_Display.CurrentAmmoCount = currentAmmoAmount;
 
         // If out of ammo, trigger the game over stuff
         int totalAmmo = TotalAmmo();

@@ -190,6 +190,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37437121ce7f5a24f9a9ac65b77ebd85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCannon
+  ui_Display: {fileID: 11400000, guid: b737f3f8bb3f467478f0a7fe78d74a88, type: 2}
   currentShot: 0
   tripleShotSpread: 10
   bombPrefab: {fileID: 2012620260540176662, guid: b9d67dd8e2a02884baa1c0ce8e12548d, type: 3}

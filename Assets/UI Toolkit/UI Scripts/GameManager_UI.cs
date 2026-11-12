@@ -26,7 +26,8 @@ public class GameManager_UI : MonoBehaviour
         ResetScore();
 
         int numberOfTargets = GameObject.FindGameObjectsWithTag("Target").Length;
-        gameInfo.CurrentAmmoCount = AmmoManager.Instance.GetCurrentAmmoCount();
+
+        GetCurrentAmmoCount();
         gameInfo.TargetsToHit = numberOfTargets;
     }
 
@@ -49,7 +50,7 @@ public class GameManager_UI : MonoBehaviour
     }
 
 
-    // Scoring system - Jordan Thomas
+    // SCORING SYSTEM - Jordan Thomas
     public void AddScore(int points)
     {
         if (points <= 0)
@@ -61,7 +62,6 @@ public class GameManager_UI : MonoBehaviour
 
         OnScoreChanged?.Invoke(gameInfo.Score);
     }
-
     public void ResetScore()
     {
         gameInfo.Score = 0;
@@ -69,7 +69,6 @@ public class GameManager_UI : MonoBehaviour
         OnScoreChanged?.Invoke(gameInfo.Score);
         CurrentLevel++;
     }
-
     public void IncreaseBulletsDestoryed()
     {
         bulletsFired++;
@@ -101,7 +100,7 @@ public class GameManager_UI : MonoBehaviour
     }
 
 
-    // Helper function to initialize the singleton instance
+    // Helper function to initialize the singleton instance - Treadwell
     void InitializeSingleton()
     {
         if (Instance == null)
@@ -112,5 +111,11 @@ public class GameManager_UI : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    void GetCurrentAmmoCount()
+    {
+        if (AmmoManager.Instance == null) return;
+        gameInfo.TotalAmmoAmount = AmmoManager.Instance.GetTotalAmmoCount();
     }
 }

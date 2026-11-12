@@ -29,7 +29,7 @@
         <ui:VisualElement name="AmmoTypeContainer" style="flex-grow: 1; flex-direction: column; position: absolute; flex-shrink: 1; -unity-text-auto-size: best-fit 7px 100px; justify-content: space-between; align-items: stretch; align-self: center; right: 34px; bottom: 19px; top: 27px; left: 296px; margin-bottom: 5px; margin-top: 4px; padding-top: 0; padding-bottom: 0; padding-left: 3px; margin-right: 15px; margin-left: 10px;">
             <ui:Label name="AmmoType" text="Normal" class="text_front" style="padding-top: 2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-right: 27px; padding-bottom: 0; padding-left: 10px; font-size: 32px;">
                 <Bindings>
-                    <ui:DataBinding property="text" data-source-path="CurrentType" binding-mode="ToTarget" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
+                    <ui:DataBinding property="text" data-source-path="CurrentProjectileType" binding-mode="ToTarget" data-source="project://database/Assets/UI%20Toolkit/UI%20Scripts/ScriptableObjects/SO_GameInfo.asset?fileID=11400000&amp;guid=b737f3f8bb3f467478f0a7fe78d74a88&amp;type=2#SO_GameInfo"/>
                 </Bindings>
             </ui:Label>
             <ui:Label text="3" name="AmmoLeftCount" class="text_front" style="padding-top: 17px; margin-top: 0; padding-bottom: 4px; margin-right: 6px; margin-bottom: 0; margin-left: 0; padding-right: 13px; padding-left: 1px; font-size: 36px;">
