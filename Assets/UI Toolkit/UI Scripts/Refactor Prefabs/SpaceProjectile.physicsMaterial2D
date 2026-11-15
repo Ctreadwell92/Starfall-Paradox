@@ -9,6 +9,6 @@ PhysicsMaterial2D:
   m_Name: SpaceProjectile
   serializedVersion: 2
   friction: 1.5
-  bounciness: 0.45
+  bounciness: 0
   m_FrictionCombine: 1
   m_BounceCombine: 4

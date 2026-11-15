@@ -15,7 +15,7 @@ MonoBehaviour:
   m_Sprite: {fileID: 181253639628394991, guid: 5cc66d8bc4fe94a449571d238ad3d7c1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
-    e00: 1
+    e00: 1.15
     e01: 0
     e02: 0
     e03: 0
@@ -32,5 +32,5 @@ MonoBehaviour:
     e32: 0
     e33: 1
   m_InstancedGameObject: {fileID: 0}
-  m_Flags: 1
+  m_Flags: 3
   m_ColliderType: 1
