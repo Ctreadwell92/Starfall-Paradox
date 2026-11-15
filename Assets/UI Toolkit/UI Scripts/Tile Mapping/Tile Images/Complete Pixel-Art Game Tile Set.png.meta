@@ -1,25 +1,22 @@
 fileFormatVersion: 2
-guid: 105c9589ee2d6504d8c4ee18dcdb0665
+guid: 5cc66d8bc4fe94a449571d238ad3d7c1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 813135912310400659
-    second: Futuristic Cyan Energy Cannon_0
+      213: 3722342092276060107
+    second: Complete Pixel-Art Game Tile Set_0
   - first:
-      213: 7203332354318312648
-    second: Futuristic Cyan Energy Cannon_1
+      213: 6447068841421328579
+    second: Complete Pixel-Art Game Tile Set_1
   - first:
-      213: -1858454727415610470
-    second: Futuristic Cyan Energy Cannon_2
+      213: 5523973976177192664
+    second: Complete Pixel-Art Game Tile Set_2
   - first:
-      213: -4417059615184874905
-    second: Futuristic Cyan Energy Cannon_3
+      213: 181253639628394991
+    second: Complete Pixel-Art Game Tile Set_3
   - first:
-      213: 589208180340477287
-    second: Futuristic Cyan Energy Cannon_4
-  - first:
-      213: -7746268044173387127
-    second: Futuristic Cyan Energy Cannon_5
+      213: -7917571448036041117
+    second: Complete Pixel-Art Game Tile Set_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +49,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -61,12 +58,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 256
+  spritePixelsToUnits: 82
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -117,133 +114,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Futuristic Cyan Energy Cannon_0
+      name: Complete Pixel-Art Game Tile Set_0
       rect:
         serializedVersion: 2
-        x: 51
-        y: 23
-        width: 1903
-        height: 735
+        x: 14
+        y: 880
+        width: 81
+        height: 83
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 3, y: 0, z: 0, w: 4}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 396ef57ddc6d84b00800000000000000
-      internalID: 813135912310400659
+      spriteID: bcf499e396a68a330800000000000000
+      internalID: 3722342092276060107
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Futuristic Cyan Energy Cannon_1
+      name: Complete Pixel-Art Game Tile Set_1
       rect:
         serializedVersion: 2
-        x: 316
-        y: 66
-        width: 6
-        height: 6
+        x: 16
+        y: 471
+        width: 88
+        height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8c4a8328c9067f360800000000000000
-      internalID: 7203332354318312648
+      spriteID: 3c0586704f6987950800000000000000
+      internalID: 6447068841421328579
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Futuristic Cyan Energy Cannon_2
+      name: Complete Pixel-Art Game Tile Set_2
       rect:
         serializedVersion: 2
-        x: 594
-        y: 53
-        width: 18
-        height: 12
+        x: 787
+        y: 880
+        width: 79
+        height: 84
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a934f3d95417536e0800000000000000
-      internalID: -1858454727415610470
+      spriteID: 8de2b86601919ac40800000000000000
+      internalID: 5523973976177192664
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Futuristic Cyan Energy Cannon_3
+      name: Complete Pixel-Art Game Tile Set_3
       rect:
         serializedVersion: 2
-        x: 1048
-        y: 98
-        width: 19
-        height: 17
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 320
+        y: 879
+        width: 74
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7629e2dbea373b2c0800000000000000
-      internalID: -4417059615184874905
+      spriteID: fe11c449931f38200800000000000000
+      internalID: 181253639628394991
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Futuristic Cyan Energy Cannon_4
+      name: Complete Pixel-Art Game Tile Set_4
       rect:
         serializedVersion: 2
-        x: 1789
-        y: 94
-        width: 12
-        height: 16
+        x: 866
+        y: 880
+        width: 76
+        height: 84
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 76dc2ffd7b94d2800800000000000000
-      internalID: 589208180340477287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Futuristic Cyan Energy Cannon_5
-      rect:
-        serializedVersion: 2
-        x: 1800
-        y: 98
-        width: 25
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98ad51c514abf7490800000000000000
-      internalID: -7746268044173387127
+      spriteID: 36e590497b22f1290800000000000000
+      internalID: -7917571448036041117
       vertices: []
       indices: 
       edges: []
@@ -252,7 +227,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: fb884ec70ff46b14c940d09dadb963bf
     internalID: 0
     vertices: []
     indices: 
@@ -260,14 +235,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.0,"y":1.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":1,"pivotUnitMode":1,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Futuristic Cyan Energy Cannon_0: 813135912310400659
-      Futuristic Cyan Energy Cannon_1: 7203332354318312648
-      Futuristic Cyan Energy Cannon_2: -1858454727415610470
-      Futuristic Cyan Energy Cannon_3: -4417059615184874905
-      Futuristic Cyan Energy Cannon_4: 589208180340477287
-      Futuristic Cyan Energy Cannon_5: -7746268044173387127
+      Complete Pixel-Art Game Tile Set_0: 3722342092276060107
+      Complete Pixel-Art Game Tile Set_1: 6447068841421328579
+      Complete Pixel-Art Game Tile Set_2: 5523973976177192664
+      Complete Pixel-Art Game Tile Set_3: 181253639628394991
+      Complete Pixel-Art Game Tile Set_4: -7917571448036041117
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

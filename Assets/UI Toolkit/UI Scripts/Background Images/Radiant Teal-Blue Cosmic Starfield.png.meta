@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: c4580561d5f95bb4abd6924c63a74682
+guid: 39dec8d643fc4fc4d8d9b6dcf26cd5b9
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6477093800547216156
-    second: Cyan Sci-Fi Components on Transparent Background_0
-  - first:
-      213: 437382396355825366
-    second: Cyan Sci-Fi Components on Transparent Background_1
+      213: 8005430991364681664
+    second: Radiant Teal-Blue Cosmic Starfield_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -80,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -105,45 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Cyan Sci-Fi Components on Transparent Background_0
+      name: Radiant Teal-Blue Cosmic Starfield_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 554
-        width: 834
-        height: 244
-      alignment: 9
-      pivot: {x: 0.36022675, y: 0.486971}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c1b60869e7243e950800000000000000
-      internalID: 6477093800547216156
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Cyan Sci-Fi Components on Transparent Background_1
-      rect:
-        serializedVersion: 2
-        x: 18
-        y: 71
-        width: 664
-        height: 402
+        x: 0
+        y: 0
+        width: 1672
+        height: 941
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6de4ccdd8f4e11600800000000000000
-      internalID: 437382396355825366
+      spriteID: 0cfe1327211091f60800000000000000
+      internalID: 8005430991364681664
       vertices: []
       indices: 
       edges: []
@@ -152,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e59ae2045193bef4b84ab5c2280f21ff
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -162,8 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Cyan Sci-Fi Components on Transparent Background_0: 6477093800547216156
-      Cyan Sci-Fi Components on Transparent Background_1: 437382396355825366
+      Radiant Teal-Blue Cosmic Starfield_0: 8005430991364681664
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

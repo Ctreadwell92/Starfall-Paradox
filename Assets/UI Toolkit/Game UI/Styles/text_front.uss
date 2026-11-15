@@ -15,10 +15,13 @@
     min-height: 100%;
     max-height: 100%;
     max-width: none;
+    display: none;
 }
 
 .unity-progress-bar {
     scale: 1 1;
     flex-grow: 1;
     flex-shrink: 0;
+    display: flex;
+    visibility: visible;
 }

@@ -9,6 +9,7 @@ TagManager:
   - EndText
   - Asteroid
   - Target
+  - Destructable
   layers:
   - Default
   - TransparentFX
@@ -18,8 +19,8 @@ TagManager:
   - UI
   - Bullet
   - Player
-  - 
-  - 
+  - Ground
+  - Destructable
   - 
   - 
   - 
@@ -45,6 +46,36 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 1872531181
+    locked: 0
+  - name: Background_Props
+    uniqueID: 1413638109
+    locked: 0
+  - name: Ground
+    uniqueID: 2720417763
+    locked: 0
+  - name: Obstacles
+    uniqueID: 402062719
+    locked: 0
+  - name: Objectives
+    uniqueID: 1238799539
+    locked: 0
+  - name: Projectiles
+    uniqueID: 2825826677
+    locked: 0
+  - name: Player
+    uniqueID: 2076113771
+    locked: 0
+  - name: Particles
+    uniqueID: 3561581519
+    locked: 0
+  - name: Foreground
+    uniqueID: 426110357
+    locked: 0
+  - name: Foreground_Props
+    uniqueID: 2717098607
     locked: 0
   m_RenderingLayers:
   - Default
