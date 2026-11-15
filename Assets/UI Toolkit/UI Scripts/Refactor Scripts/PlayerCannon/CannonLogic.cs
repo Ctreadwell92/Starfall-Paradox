@@ -1,29 +1,34 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
-public class CannonLogic : MonoBehaviour
+public class CannonLogic : MonoBehaviour, IPercentage
 {
     private const float MINIMUM_TRAJECTORY = 1.3f;
+    [Header("Runtime Info")]
     [SerializeField] private SO_RuntimeUIDisplayInfo gameInfo;
-    [SerializeField] private ArrowRenderer arrow;
+
+    [Space]
+
+    [Header("Weapon Configuration")]
     [SerializeField] private Transform projectileSpawnLocation;
     [SerializeField] private Transform cannonTransform;
     [SerializeField] private float forceMultiplier = 200.0f;
 
+    [Space]
 
-
+    [Header("Arrow Settings")]
+    [SerializeField] private ArrowRenderer arrow;
     [SerializeField] private float maxDrawDistance = 6;
     [SerializeField] private float arrowLengthMult = 0.5f;
     [SerializeField] private float arrowStartLength = 1;
-
-
 
     private Vector3 trajectoryStartPos = Vector3.zero;
     private float powerPercentage = 0.0f;
     private bool isAiming = false;
     bool isSlowMode = false;
 
-
+    public event Action<float, bool> OnPowerPercentageChanged;
 
     void Start()
     {
@@ -86,15 +91,14 @@ public class CannonLogic : MonoBehaviour
         arrow.gameObject.SetActive(false);
 
         if (IsGameCodeStopped()) return;
-        // Issue: Fire Even when the Minimum trajectory is not met.
-        FireProjectile();
-        gameInfo.PowerPercentage = 0.0f;
 
+        FireProjectile();
+        SetPowerPercentage(0.0f);
     }
 
 
     // FIRE PROJECTILE LOGIC
-    void FireProjectile()
+    private void FireProjectile()
     {
         if (IsGameCodeStopped()) return;
         Vector3 trajectory = Vector3.zero;
@@ -102,21 +106,20 @@ public class CannonLogic : MonoBehaviour
         if (!DoesMeetMin_(trajectory)) return;
         if (!DoesHaveAmmo()) return;
 
-
         Vector2 applyForce = projectileSpawnLocation.right * forceMultiplier;
         SpawnProjectile()?.Launch(applyForce, powerPercentage);
     }
-    void CalculateTrajectory(out Vector3 trajectory)
+    private void CalculateTrajectory(out Vector3 trajectory)
     {
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         trajectory = trajectoryStartPos - mousePos;
         trajectory.z = 0.0f;
     }
-    bool DoesMeetMin_(Vector3 trajectory)
+    private bool DoesMeetMin_(Vector3 trajectory)
     {
         return (trajectory.magnitude >= MINIMUM_TRAJECTORY);
     }
-    bool DoesHaveAmmo()
+    private bool DoesHaveAmmo()
     {
         if (AmmoManager.Instance == null)
         {
@@ -128,18 +131,18 @@ public class CannonLogic : MonoBehaviour
             Debug.Log("No ammo left for the current shot type.");
             return false;
         }
-        AmmoManager.Instance.ConsumeAmmo();
         return true;
     }
     IProjectile SpawnProjectile()
     {
+        AmmoManager.Instance.ConsumeAmmo();
         GameObject currentAmmoPrefab = AmmoManager.Instance.GetCurrentAmmoPrefab();
         IProjectile newBullet = Instantiate(currentAmmoPrefab, projectileSpawnLocation.position, Quaternion.identity)?.GetComponent<IProjectile>();
         return newBullet;
     }
 
     // RENDER ARROW CALCULATION (REFATOR)
-    void AimingArrow()
+    private void AimingArrow()
     {
         if (isAiming)
         {
@@ -161,7 +164,7 @@ public class CannonLogic : MonoBehaviour
 
         }
     }
-    void RotateCannonToward_(Vector3 trajectory)
+    private void RotateCannonToward_(Vector3 trajectory)
     {
         if (cannonTransform == null) return;
 
@@ -169,19 +172,18 @@ public class CannonLogic : MonoBehaviour
 
         cannonTransform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
-
-    float GetRangePercentage(Vector3 trajectory)
+    private float GetRangePercentage(Vector3 trajectory)
     {
         // Between range of  0 to 1, but based on MINIMUM_TRAJECTORY and maxDrawDistance, the range percentage is calculated.
 
         float rangePercentage = Mathf.Clamp01((trajectory.magnitude - MINIMUM_TRAJECTORY) / (maxDrawDistance - MINIMUM_TRAJECTORY));
         return rangePercentage;
     }
-    private float SetPowerPercentage(float percentage)
+    private void SetPowerPercentage(float percentage)
     {
-        powerPercentage = percentage;
+        powerPercentage = Mathf.Clamp01(percentage);
         gameInfo.PowerPercentage = powerPercentage;
-        return gameInfo.PowerPercentage;
+        OnPowerPercentageChanged?.Invoke(powerPercentage, DoesHaveAmmo());
     }
 
     // Event Trigger Subscriptions
@@ -238,4 +240,9 @@ public class CannonLogic : MonoBehaviour
         Debug.LogError($"Component of type {typeof(T).Name} not found in hierarchy of {obj.name}.");
         return null;
     }
+}
+
+interface IPercentage
+{
+    public event Action<float, bool> OnPowerPercentageChanged;
 }

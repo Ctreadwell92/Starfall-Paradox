@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: f31aa56de508f8147b1c20b80f4d3af9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4586536092767156917
+    second: Cartoon Game Asset Spritesheet_0
+  - first:
+      213: 8695667382293433920
+    second: Cartoon Game Asset Spritesheet_1
+  - first:
+      213: 7733918848811335578
+    second: Cartoon Game Asset Spritesheet_2
+  - first:
+      213: -53610008630920253
+    second: Cartoon Game Asset Spritesheet_3
+  - first:
+      213: 5542277125007170209
+    second: Cartoon Game Asset Spritesheet_4
+  - first:
+      213: -1628045988004459923
+    second: Cartoon Game Asset Spritesheet_5
+  - first:
+      213: -2317677288230665075
+    second: Cartoon Game Asset Spritesheet_6
+  - first:
+      213: -2988389637027481262
+    second: Cartoon Game Asset Spritesheet_7
+  - first:
+      213: 7207898404500736979
+    second: Cartoon Game Asset Spritesheet_8
+  - first:
+      213: -5018773013935978074
+    second: Cartoon Game Asset Spritesheet_9
+  - first:
+      213: -2241008711145753863
+    second: Cartoon Game Asset Spritesheet_10
+  - first:
+      213: 4915905741964025486
+    second: Cartoon Game Asset Spritesheet_11
+  - first:
+      213: 8822562320705450538
+    second: Cartoon Game Asset Spritesheet_12
+  - first:
+      213: -887427129836082868
+    second: Cartoon Game Asset Spritesheet_13
+  - first:
+      213: -4972495476787849725
+    second: Cartoon Game Asset Spritesheet_14
+  - first:
+      213: -6316220645265079797
+    second: Cartoon Game Asset Spritesheet_15
+  - first:
+      213: -7321408639772624300
+    second: Cartoon Game Asset Spritesheet_16
+  - first:
+      213: 2998652523357801832
+    second: Cartoon Game Asset Spritesheet_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 647
+        width: 775
+        height: 353
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b450b1169b95950c0800000000000000
+      internalID: -4586536092767156917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 641
+        width: 753
+        height: 347
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e0d8e99673da870800000000000000
+      internalID: 8695667382293433920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 427
+        width: 1535
+        height: 185
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9ff8198736645b60800000000000000
+      internalID: 7733918848811335578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 730
+        height: 399
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cbf52f2bf9814ff0800000000000000
+      internalID: -53610008630920253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 113
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa53d25eaf1aec40800000000000000
+      internalID: 5542277125007170209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 119
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a8ef6bcc40869e0800000000000000
+      internalID: -1628045988004459923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 65
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84450339c4f5dfd0800000000000000
+      internalID: -2317677288230665075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 143
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259b482557b1786d0800000000000000
+      internalID: -2988389637027481262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 51
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3db0f59e869970460800000000000000
+      internalID: 7207898404500736979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 47
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a98700d88cb95ab0800000000000000
+      internalID: -5018773013935978074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 45
+        width: 804
+        height: 358
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2f999537656e0e0800000000000000
+      internalID: -2241008711145753863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 166
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e911b0a3ec83440800000000000000
+      internalID: 4915905741964025486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 31
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22f46ecfa9007a70800000000000000
+      internalID: 8822562320705450538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 127
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49631a2ab93fa3f0800000000000000
+      internalID: -887427129836082868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 211
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306d2d295b52efab0800000000000000
+      internalID: -4972495476787849725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 65
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b028cf3b9c64858a0800000000000000
+      internalID: -6316220645265079797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 1412
+        y: 53
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a70e2f1a1256a90800000000000000
+      internalID: -7321408639772624300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cartoon Game Asset Spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 15
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d029b159a5d9920800000000000000
+      internalID: 2998652523357801832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cartoon Game Asset Spritesheet_0: -4586536092767156917
+      Cartoon Game Asset Spritesheet_1: 8695667382293433920
+      Cartoon Game Asset Spritesheet_10: -2241008711145753863
+      Cartoon Game Asset Spritesheet_11: 4915905741964025486
+      Cartoon Game Asset Spritesheet_12: 8822562320705450538
+      Cartoon Game Asset Spritesheet_13: -887427129836082868
+      Cartoon Game Asset Spritesheet_14: -4972495476787849725
+      Cartoon Game Asset Spritesheet_15: -6316220645265079797
+      Cartoon Game Asset Spritesheet_16: -7321408639772624300
+      Cartoon Game Asset Spritesheet_17: 2998652523357801832
+      Cartoon Game Asset Spritesheet_2: 7733918848811335578
+      Cartoon Game Asset Spritesheet_3: -53610008630920253
+      Cartoon Game Asset Spritesheet_4: 5542277125007170209
+      Cartoon Game Asset Spritesheet_5: -1628045988004459923
+      Cartoon Game Asset Spritesheet_6: -2317677288230665075
+      Cartoon Game Asset Spritesheet_7: -2988389637027481262
+      Cartoon Game Asset Spritesheet_8: 7207898404500736979
+      Cartoon Game Asset Spritesheet_9: -5018773013935978074
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

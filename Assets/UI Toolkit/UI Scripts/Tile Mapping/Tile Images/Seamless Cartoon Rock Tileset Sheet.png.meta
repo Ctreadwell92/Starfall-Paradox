@@ -1,0 +1,584 @@
+fileFormatVersion: 2
+guid: d1c6e2a110c325e4b99d2ad874ab4a3f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8247499917867903303
+    second: Seamless Cartoon Rock Tileset Sheet_0
+  - first:
+      213: -693741470745007269
+    second: Seamless Cartoon Rock Tileset Sheet_1
+  - first:
+      213: -3716163123114568255
+    second: Seamless Cartoon Rock Tileset Sheet_2
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 250
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 382
+        width: 265
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 132.5, y: -120.45388}
+        - {x: 132.5, y: 129.71303}
+        - {x: 125.49511, y: 130}
+        - {x: -132.5, y: 130}
+        - {x: -132.21777, y: -129.99414}
+        - {x: 122.31347, y: -129.99414}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74964996a71057270800000000000000
+      internalID: 8247499917867903303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 84
+        width: 266
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 133, y: 129.58125}
+        - {x: -128.44531, y: 129.58125}
+        - {x: -132.6875, y: 115.80087}
+        - {x: -132.6875, y: -117.405556}
+        - {x: -128.44531, y: -130}
+        - {x: 133, y: -130}
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5b6946dec55f56f0800000000000000
+      internalID: -693741470745007269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 83
+        width: 260
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130, y: 130.1713}
+        - {x: -119.09765, y: 130.1713}
+        - {x: -129.70312, y: 128.05124}
+        - {x: -129.70312, y: -124.23572}
+        - {x: -127.58202, y: -129.53587}
+        - {x: 130, y: -129.53587}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c5995f14598d6cc0800000000000000
+      internalID: -3716163123114568255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 84
+        width: 261
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130.5, y: -124.82576}
+        - {x: 130.5, y: 123.22108}
+        - {x: 121.28225, y: 129.58125}
+        - {x: -119.46189, y: 129.58125}
+        - {x: -130.06735, y: 124.281105}
+        - {x: -130.06735, y: -130}
+        - {x: 127.64553, y: -130}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 811dd54677e71ae45a08593fc4366be2
+      internalID: 1489234850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 84
+        width: 263
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 131.5, y: 128.52122}
+        - {x: 130.93262, y: 129.58125}
+        - {x: -122.538086, y: 129.58125}
+        - {x: -131.02246, y: 128.52122}
+        - {x: -131.02246, y: -129.06587}
+        - {x: -125.71973, y: -130}
+        - {x: 131.5, y: -130}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bca0eb14c733454092b00a1230cb6fa
+      internalID: 1938876489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 84
+        width: 262
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 131, y: 129.58125}
+        - {x: -130.50786, y: 129.58125}
+        - {x: -130.50786, y: -130}
+        - {x: 131, y: -130}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 375c90dea30304f4ca8c9a98a71c5f0f
+      internalID: 976516763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 84
+        width: 262
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 131, y: -121.115654}
+        - {x: 131, y: 120.57101}
+        - {x: 128.84077, y: 129.5}
+        - {x: -130.9932, y: 129.5}
+        - {x: -130.9932, y: -129.5}
+        - {x: 120.35641, y: -129.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 627e6e2d749d9084e926a87611f4066f
+      internalID: -598820706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 1611
+        y: 84
+        width: 260
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130, y: 129.5}
+        - {x: -130, y: 129.5}
+        - {x: -130, y: -129.5}
+        - {x: 130, y: -129.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: de6841ed7624c584bb9437c35c7bee14
+      internalID: -402627956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 83
+        width: 265
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 132.23344, y: 130}
+        - {x: -121.23726, y: 130}
+        - {x: -132.5, y: 120.10101}
+        - {x: -132.5, y: -129.00586}
+        - {x: 132.23344, y: -129.00586}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56708e4fa8d48e54dbdb92381e7d0d1f
+      internalID: -1361819893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 382
+        width: 264
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 132, y: 130}
+        - {x: -132, y: 130}
+        - {x: -132, y: -129.99414}
+        - {x: 132, y: -129.99414}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3e0f98d4666b7349b0ca9951c7682bc
+      internalID: -623271263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 383
+        width: 261
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130.5, y: 124.88286}
+        - {x: 128.94629, y: 129.5}
+        - {x: -130.5, y: 129.5}
+        - {x: -130.5, y: -124.22403}
+        - {x: -128.7666, y: -129.5}
+        - {x: 130.5, y: -129.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 287132c229d67774fb30be75a3daaa6c
+      internalID: 222386769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1349
+        y: 383
+        width: 261
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130.5, y: 129.5}
+        - {x: -130.46292, y: 129.5}
+        - {x: -130.46292, y: -129.5}
+        - {x: 130.5, y: -129.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c03f36b6e5896a4496ae744b5334fc2
+      internalID: 352169187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 383
+        width: 263
+        height: 259
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 131.5, y: -121.04394}
+        - {x: 131.5, y: 120.64274}
+        - {x: 117.7207, y: 129.5}
+        - {x: -126.20508, y: 129.5}
+        - {x: -131.5, y: 118.52268}
+        - {x: -131.5, y: -121.04394}
+        - {x: -124.083984, y: -129.5}
+        - {x: 129.38672, y: -129.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1e3585a3ed1d8e469f10bc01a62bc7d
+      internalID: 2100330611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 382
+        width: 260
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130, y: 130}
+        - {x: -128.49214, y: 130}
+        - {x: -129.55269, y: 128.653}
+        - {x: -129.55269, y: -129.99414}
+        - {x: 130, y: -129.99414}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3884bf580826de49acb964dfa0896db
+      internalID: -136350389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 382
+        width: 263
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 131.5, y: -122.573944}
+        - {x: 131.5, y: 130}
+        - {x: -131.1279, y: 130}
+        - {x: -131.1279, y: -129.99414}
+        - {x: 121.28225, y: -129.99414}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 808409bfd6101a24ba29fab51c591734
+      internalID: -1890626653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Seamless Cartoon Rock Tileset Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 381
+        width: 260
+        height: 261
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 130, y: 130.5}
+        - {x: -122.27929, y: 130.5}
+        - {x: -129.70312, y: 122.88288}
+        - {x: -129.70312, y: -129.40408}
+        - {x: 130, y: -129.40408}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75423b86d4927f34c9cbe239e21c9cbd
+      internalID: 747489892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 85c2e3549ac2d4141a38a748bb6af800
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Seamless Cartoon Rock Tileset Sheet_0: 8247499917867903303
+      Seamless Cartoon Rock Tileset Sheet_1: -693741470745007269
+      Seamless Cartoon Rock Tileset Sheet_10: 222386769
+      Seamless Cartoon Rock Tileset Sheet_11: 352169187
+      Seamless Cartoon Rock Tileset Sheet_12: 2100330611
+      Seamless Cartoon Rock Tileset Sheet_13: -136350389
+      Seamless Cartoon Rock Tileset Sheet_14: -1890626653
+      Seamless Cartoon Rock Tileset Sheet_15: 747489892
+      Seamless Cartoon Rock Tileset Sheet_2: -3716163123114568255
+      Seamless Cartoon Rock Tileset Sheet_3: 1489234850
+      Seamless Cartoon Rock Tileset Sheet_4: 1938876489
+      Seamless Cartoon Rock Tileset Sheet_5: 976516763
+      Seamless Cartoon Rock Tileset Sheet_6: -598820706
+      Seamless Cartoon Rock Tileset Sheet_7: -402627956
+      Seamless Cartoon Rock Tileset Sheet_8: -1361819893
+      Seamless Cartoon Rock Tileset Sheet_9: -623271263
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

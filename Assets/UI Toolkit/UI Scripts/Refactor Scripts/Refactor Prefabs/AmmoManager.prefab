@@ -50,24 +50,24 @@ MonoBehaviour:
   - key: 0
     value:
       shotType: 0
-      projectilePrefab: {fileID: 0}
+      projectilePrefab: {fileID: 2012620260540176662, guid: afbb4225e885dee4cb6327f85db6a5b0, type: 3}
       currentAmmoCount: 2
       statedAmmoCount: 2
   - key: 2
     value:
       shotType: 0
-      projectilePrefab: {fileID: 0}
+      projectilePrefab: {fileID: 2012620260540176662, guid: 110f820ce99a7b2468a96259cef4e61f, type: 3}
       currentAmmoCount: 2
       statedAmmoCount: 2
   - key: 3
     value:
       shotType: 0
-      projectilePrefab: {fileID: 0}
+      projectilePrefab: {fileID: 2012620260540176662, guid: 13b1df8fc8139284c81d92cf0f3e1286, type: 3}
       currentAmmoCount: 2
       statedAmmoCount: 2
   - key: 4
     value:
       shotType: 0
-      projectilePrefab: {fileID: 0}
+      projectilePrefab: {fileID: 2012620260540176662, guid: e5f0ec2261eaf2048a67fd8cdac7d15b, type: 3}
       currentAmmoCount: 2
       statedAmmoCount: 2
