@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class CannonLogic : MonoBehaviour, IPercentage
 {
@@ -30,9 +29,6 @@ public class CannonLogic : MonoBehaviour, IPercentage
     bool isSlowMode = false;
 
     public event Action<float, bool> OnPowerPercentageChanged;
-
-    // Temprary solution
-    public UnityEvent<bool> OnChargingShot;
 
     void Start()
     {
@@ -93,7 +89,6 @@ public class CannonLogic : MonoBehaviour, IPercentage
     {
         isAiming = false;
         arrow.gameObject.SetActive(false);
-        OnChargingShot?.Invoke(false);
 
         if (IsGameCodeStopped()) return;
 

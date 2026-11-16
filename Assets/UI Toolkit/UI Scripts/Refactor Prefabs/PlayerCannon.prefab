@@ -212,9 +212,6 @@ MonoBehaviour:
   maxDrawDistance: 6
   arrowLengthMult: 0.5
   arrowStartLength: 1
-  OnChargingShot:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &4316958808570858140
 GameObject:
   m_ObjectHideFlags: 0
