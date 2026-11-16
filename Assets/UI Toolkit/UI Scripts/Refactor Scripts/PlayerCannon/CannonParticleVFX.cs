@@ -11,9 +11,15 @@ public class CannonParticleVFX : MonoBehaviour
     private void Start()
     {
         cannonPercentage = IPercentageGameObject.GetComponent<IPercentage>();
+        if (cannonPercentage == null)
+        {
+            Debug.LogError("IPercentage component not found on the specified GameObject.");
+            return;
+        }
         cannonPercentage.OnPowerPercentageChanged += HandlePowerPercentageChanged;
 
-        cannonChargeVFX.gameObject.SetActive(true);
+        cannonChargeVFX?.gameObject.SetActive(true);
+        cannonChargeVFX?.Stop();
     }
 
     private void HandlePowerPercentageChanged(float percentage, bool hasAmmo)
