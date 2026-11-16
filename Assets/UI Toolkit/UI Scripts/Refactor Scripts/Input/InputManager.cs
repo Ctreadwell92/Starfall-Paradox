@@ -8,8 +8,15 @@ public class InputManager : MonoBehaviour
     public event Action OnReleaseFireShot;
     public event Action OnHoldAimmingShot;
     public event Action OnSwitchAmmoType;
+    public event Action OnCancelFireShotClick;
+    public event Action OnCancelFireShotRelease;
 
     InputController inputController;
+
+    [Space(10)]
+    [Header("Debug Config")]
+    [SerializeField] private bool isSlowModeDebugKeyEnable = false;
+
 
 
     void Awake()
@@ -21,9 +28,30 @@ public class InputManager : MonoBehaviour
         inputController.PlayerCannon.Aim.started += ctx => OnHoldAimmingShot?.Invoke();
         inputController.PlayerCannon.Aim.canceled += ctx => OnReleaseFireShot?.Invoke();
         inputController.PlayerCannon.SwitchAmmoType.started += ctx => OnSwitchAmmoType?.Invoke();
+        inputController.PlayerCannon.CancelFire.started += ctx => OnCancelFireShotClick?.Invoke();
+
+    }
 
 
+    private void Update()
+    {
 
+        // DEBIUG - DELETE LATER
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            isSlowModeDebugKeyEnable = !isSlowModeDebugKeyEnable;
+        }
+
+        if (isSlowModeDebugKeyEnable)
+        {
+            Time.timeScale = 0.3f;
+
+        }
+        else
+        {
+            Time.timeScale = 1.0f;
+
+        }
     }
 
     private void OnEnable()

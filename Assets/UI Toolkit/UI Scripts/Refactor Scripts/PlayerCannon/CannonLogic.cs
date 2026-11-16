@@ -26,7 +26,7 @@ public class CannonLogic : MonoBehaviour, IPercentage
     private Vector3 trajectoryStartPos = Vector3.zero;
     private float powerPercentage = 0.0f;
     private bool isAiming = false;
-    bool isSlowMode = false;
+    bool isCancellingShot = false;
 
     public event Action<float, bool> OnPowerPercentageChanged;
 
@@ -50,22 +50,6 @@ public class CannonLogic : MonoBehaviour, IPercentage
         }
         AimingArrow();
 
-        // DEBIUG - DELETE LATER
-        if (Input.GetKeyDown(KeyCode.LeftShift))
-        {
-            isSlowMode = !isSlowMode;
-        }
-
-        if (isSlowMode)
-        {
-            Time.timeScale = 0.3f;
-
-        }
-        else
-        {
-            Time.timeScale = 1.0f;
-
-        }
     }
 
     // BASE LOGIC FOR INPUT HANDLING (REFATOR)
@@ -90,12 +74,26 @@ public class CannonLogic : MonoBehaviour, IPercentage
         isAiming = false;
         arrow.gameObject.SetActive(false);
 
-        if (IsGameCodeStopped()) return;
+        if (IsGameCodeStopped() || isCancellingShot)
+        {
+            isCancellingShot = false;
+            SetPowerPercentage(0.0f);
+            return;
+        }
+
 
         FireProjectile();
         SetPowerPercentage(0.0f);
     }
 
+
+    private void HandleCancelFireShotClick()
+    {
+        isCancellingShot = true;
+        isAiming = false;
+        arrow.gameObject.SetActive(false);
+        SetPowerPercentage(0.0f);
+    }
 
     // FIRE PROJECTILE LOGIC
     private void FireProjectile()
@@ -217,6 +215,7 @@ public class CannonLogic : MonoBehaviour, IPercentage
         }
         InputManager.Instance.OnReleaseFireShot += HandleReleaseFireShot;
         InputManager.Instance.OnHoldAimmingShot += HandleHoldAimmingShot;
+        InputManager.Instance.OnCancelFireShotClick += HandleCancelFireShotClick;
     }
 
     // TODO: Make into a static Generic Debug Function might come in handy for finding where a component is located in a hierarchy of objects. - Treadwell

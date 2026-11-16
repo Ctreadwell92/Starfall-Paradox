@@ -111,6 +111,16 @@ public partial class @InputController: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""CancelFire"",
+                    ""type"": ""Button"",
+                    ""id"": ""c06d89c3-96ef-454e-852f-40440b6d6c73"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -135,6 +145,28 @@ public partial class @InputController: IInputActionCollection2, IDisposable
                     ""action"": ""SwitchAmmoType"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""498838b7-e675-457b-87dd-419d5d17510b"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CancelFire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""34b204df-704a-42ac-964e-d81064d9fb5c"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CancelFire"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -145,6 +177,7 @@ public partial class @InputController: IInputActionCollection2, IDisposable
         m_PlayerCannon = asset.FindActionMap("PlayerCannon", throwIfNotFound: true);
         m_PlayerCannon_Aim = m_PlayerCannon.FindAction("Aim", throwIfNotFound: true);
         m_PlayerCannon_SwitchAmmoType = m_PlayerCannon.FindAction("SwitchAmmoType", throwIfNotFound: true);
+        m_PlayerCannon_CancelFire = m_PlayerCannon.FindAction("CancelFire", throwIfNotFound: true);
     }
 
     ~@InputController()
@@ -227,6 +260,7 @@ public partial class @InputController: IInputActionCollection2, IDisposable
     private List<IPlayerCannonActions> m_PlayerCannonActionsCallbackInterfaces = new List<IPlayerCannonActions>();
     private readonly InputAction m_PlayerCannon_Aim;
     private readonly InputAction m_PlayerCannon_SwitchAmmoType;
+    private readonly InputAction m_PlayerCannon_CancelFire;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerCannon".
     /// </summary>
@@ -246,6 +280,10 @@ public partial class @InputController: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerCannon/SwitchAmmoType".
         /// </summary>
         public InputAction @SwitchAmmoType => m_Wrapper.m_PlayerCannon_SwitchAmmoType;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerCannon/CancelFire".
+        /// </summary>
+        public InputAction @CancelFire => m_Wrapper.m_PlayerCannon_CancelFire;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -278,6 +316,9 @@ public partial class @InputController: IInputActionCollection2, IDisposable
             @SwitchAmmoType.started += instance.OnSwitchAmmoType;
             @SwitchAmmoType.performed += instance.OnSwitchAmmoType;
             @SwitchAmmoType.canceled += instance.OnSwitchAmmoType;
+            @CancelFire.started += instance.OnCancelFire;
+            @CancelFire.performed += instance.OnCancelFire;
+            @CancelFire.canceled += instance.OnCancelFire;
         }
 
         /// <summary>
@@ -295,6 +336,9 @@ public partial class @InputController: IInputActionCollection2, IDisposable
             @SwitchAmmoType.started -= instance.OnSwitchAmmoType;
             @SwitchAmmoType.performed -= instance.OnSwitchAmmoType;
             @SwitchAmmoType.canceled -= instance.OnSwitchAmmoType;
+            @CancelFire.started -= instance.OnCancelFire;
+            @CancelFire.performed -= instance.OnCancelFire;
+            @CancelFire.canceled -= instance.OnCancelFire;
         }
 
         /// <summary>
@@ -349,5 +393,12 @@ public partial class @InputController: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnSwitchAmmoType(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CancelFire" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCancelFire(InputAction.CallbackContext context);
     }
 }
