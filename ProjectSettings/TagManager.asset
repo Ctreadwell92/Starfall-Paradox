@@ -65,11 +65,11 @@ TagManager:
   - name: Projectiles
     uniqueID: 2825826677
     locked: 0
-  - name: Player
-    uniqueID: 2076113771
-    locked: 0
   - name: Particles
     uniqueID: 3561581519
+    locked: 0
+  - name: Player
+    uniqueID: 2076113771
     locked: 0
   - name: Foreground
     uniqueID: 426110357
