@@ -36,11 +36,11 @@ Transform:
   - {fileID: 6545075606458794142}
   - {fileID: 4384270192022247908}
   - {fileID: 7002384610311629842}
-  - {fileID: 5514505489039994161}
   - {fileID: 5051457460535059926}
   - {fileID: 463845628536380375}
   - {fileID: 3395407015624439043}
   - {fileID: 8085362987238297749}
+  - {fileID: 5514505489039994161}
   m_Father: {fileID: 8183584345137825168}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1839735485 &3907398195622822705
@@ -964,6 +964,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8194764491460594887, guid: dd1b8716066b58e4a9ae7c742e520cf4, type: 3}
+      propertyPath: m_DynamicOccludee
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8194764491460594887, guid: dd1b8716066b58e4a9ae7c742e520cf4, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -986,17 +994,13 @@ PrefabInstance:
       propertyPath: m_DynamicOccludee
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1475839286001830112, guid: 4ae2fc8b7aee11e4784057e84c25a640, type: 3}
-      propertyPath: m_LightProbeUsage
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7162945774621305017, guid: 4ae2fc8b7aee11e4784057e84c25a640, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.5
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 7162945774621305017, guid: 4ae2fc8b7aee11e4784057e84c25a640, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5
+      value: 4.5
       objectReference: {fileID: 0}
     - target: {fileID: 7162945774621305017, guid: 4ae2fc8b7aee11e4784057e84c25a640, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1188,7 +1192,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3657758742323730563, guid: 473a60836f0c6e343842d5c07869cd5c, type: 3}
   m_PrefabInstance: {fileID: 4806382456990206466}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2577722517528688868
+--- !u!114 &351639448111680507
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

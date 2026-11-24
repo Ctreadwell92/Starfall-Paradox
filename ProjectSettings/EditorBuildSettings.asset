@@ -9,8 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: fba6acad4e78d1b4b91316449d247d58
   - enabled: 1
-    path: Assets/Scenes/Demo Levels/LevelRandom.unity
+    path: Assets/Scenes/Demo Levels/CT_Level1.unity
     guid: 6067aeb4a289d7f42ad1b50b345f2dcd
+  - enabled: 1
+    path: Assets/Scenes/Demo Levels/CT_Level2.unity
+    guid: 2f0fa14c2c743bc499ea1bef3e2571f4
   - enabled: 1
     path: Assets/Scenes/Demo Levels/JT_Level1.unity
     guid: 800f281f5b902654eb1a5293d5e12599
