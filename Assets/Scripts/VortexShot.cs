@@ -13,6 +13,7 @@ public class VortexShot : MonoBehaviour
     private float durationTimer;
 
     private bool active = false;
+    public bool IsActive => active;
     private bool countdownStarted = false;
 
     void Start()
@@ -56,6 +57,9 @@ public class VortexShot : MonoBehaviour
 
     public void ActivateVortex()
     {
+        if (active)
+            return;
+
         active = true;
 
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
@@ -65,8 +69,6 @@ public class VortexShot : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.bodyType = RigidbodyType2D.Kinematic;
         }
-
-
     }
 
     private void PullObjects()

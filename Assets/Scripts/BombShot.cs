@@ -11,7 +11,10 @@ public class BombShot : MonoBehaviour
 
     private float timer;
 
-    //private bool exploded = false;
+    private bool exploded = false;
+
+    public bool HasExploded => exploded;
+
     private bool fuseStarted = false;
 
     void Start()
@@ -34,6 +37,11 @@ public class BombShot : MonoBehaviour
 
     public void Explode()
     {
+        if (exploded)
+            return;
+
+        exploded = true;
+
         Vector2 explosionPosition = transform.position;
 
         Collider2D[] objectsHit =

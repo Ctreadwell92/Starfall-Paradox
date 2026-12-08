@@ -949,7 +949,7 @@ PrefabInstance:
       objectReference: {fileID: 947224641}
     - target: {fileID: 6615237509729327049, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[0].x
-      value: -31.126595
+      value: -1.0965939
       objectReference: {fileID: 0}
     - target: {fileID: 6615237509729327049, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[0].y
@@ -957,7 +957,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6615237509729327049, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[1].x
-      value: -30.8052
+      value: -0.77519995
       objectReference: {fileID: 0}
     - target: {fileID: 6615237509729327049, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[1].y
@@ -965,7 +965,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6615237509729327049, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[2].x
-      value: -30.483807
+      value: -0.4538061
       objectReference: {fileID: 0}
     - target: {fileID: 6615237509729327049, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[2].y
@@ -973,7 +973,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8567027163405147083, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[0].x
-      value: -30.8052
+      value: -0.77519995
       objectReference: {fileID: 0}
     - target: {fileID: 8567027163405147083, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[0].y
@@ -981,7 +981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8567027163405147083, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[1].x
-      value: -30.8052
+      value: -0.77519995
       objectReference: {fileID: 0}
     - target: {fileID: 8567027163405147083, guid: 66ac960e747ba0243b224bdf45caad94, type: 3}
       propertyPath: m_Positions.Array.data[1].y
@@ -8755,15 +8755,15 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: b737f3f8bb3f467478f0a7fe78d74a88, type: 2}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.size
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[1].key
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[2].key
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[3].key
@@ -8775,11 +8775,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[1].value.shotType
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[2].value.shotType
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[3].value.shotType
@@ -8815,7 +8815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[2].value.statedAmmoCount
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[3].value.statedAmmoCount
@@ -8836,15 +8836,15 @@ PrefabInstance:
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[1].value.projectilePrefab
       value: 
-      objectReference: {fileID: 2012620260540176662, guid: afbb4225e885dee4cb6327f85db6a5b0, type: 3}
+      objectReference: {fileID: 2012620260540176662, guid: 110f820ce99a7b2468a96259cef4e61f, type: 3}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[2].value.currentAmmoCount
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[2].value.projectilePrefab
       value: 
-      objectReference: {fileID: 2012620260540176662, guid: 13b1df8fc8139284c81d92cf0f3e1286, type: 3}
+      objectReference: {fileID: 2012620260540176662, guid: e5f0ec2261eaf2048a67fd8cdac7d15b, type: 3}
     - target: {fileID: 7119999262155403864, guid: 596e254278a39f1489299ed6b2866c03, type: 3}
       propertyPath: ammoDictionary.Array.data[3].value.currentAmmoCount
       value: 1

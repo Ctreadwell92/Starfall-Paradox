@@ -28,6 +28,11 @@ public class CannonLogic : MonoBehaviour, IPercentage
     private bool isAiming = false;
     bool isCancellingShot = false;
 
+    private BombShot activeBomb;
+    private VortexShot activeVortex;
+
+    private bool isActivatingPowerUp = false;
+
     public event Action<float, bool> OnPowerPercentageChanged;
 
     void Start()
@@ -60,27 +65,67 @@ public class CannonLogic : MonoBehaviour, IPercentage
         return false;
     }
 
+    // Updated! -Jordan Thomas
     private void HandleHoldAimmingShot()
     {
-        if (IsGameCodeStopped()) return;
+        if (IsGameCodeStopped())
+            return;
 
+        isActivatingPowerUp = false;
+
+        // Activates Bomb
+        if (activeBomb != null && !activeBomb.HasExploded)
+        {
+            activeBomb.Explode();
+            activeBomb = null;
+
+            isActivatingPowerUp = true;
+            return;
+        }
+
+        // Activates Vortex
+        if (activeVortex != null && !activeVortex.IsActive)
+        {
+            activeVortex.ActivateVortex();
+            activeVortex = null;
+
+            isActivatingPowerUp = true;
+            return;
+        }
+
+        // Normal aiming behavior
         isAiming = true;
-        trajectoryStartPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+        trajectoryStartPos =
+            Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
         trajectoryStartPos.z = 0.0f;
     }
 
+    // Updated! -Jordan Thomas
     private void HandleReleaseFireShot()
     {
+        bool wasAiming = isAiming;
+
         isAiming = false;
         arrow.gameObject.SetActive(false);
 
-        if (IsGameCodeStopped() || isCancellingShot)
+        if (isActivatingPowerUp)
         {
+            isActivatingPowerUp = false;
             isCancellingShot = false;
+
             SetPowerPercentage(0.0f);
             return;
         }
 
+        if (IsGameCodeStopped() || isCancellingShot || !wasAiming)
+        {
+            isCancellingShot = false;
+
+            SetPowerPercentage(0.0f);
+            return;
+        }
 
         FireProjectile();
         SetPowerPercentage(0.0f);
@@ -131,12 +176,25 @@ public class CannonLogic : MonoBehaviour, IPercentage
         }
         return true;
     }
+
+    // Updated! -Jordan Thomas
     IProjectile SpawnProjectile()
     {
         AmmoManager.Instance.ConsumeAmmo();
-        GameObject currentAmmoPrefab = AmmoManager.Instance.GetCurrentAmmoPrefab();
-        IProjectile newBullet = Instantiate(currentAmmoPrefab, projectileSpawnLocation.position, Quaternion.identity)?.GetComponent<IProjectile>();
-        return newBullet;
+
+        GameObject currentAmmoPrefab =
+            AmmoManager.Instance.GetCurrentAmmoPrefab();
+
+        GameObject newBullet = Instantiate(
+            currentAmmoPrefab,
+            projectileSpawnLocation.position,
+            Quaternion.identity
+        );
+
+        activeBomb = newBullet.GetComponent<BombShot>();
+        activeVortex = newBullet.GetComponent<VortexShot>();
+
+        return newBullet.GetComponent<IProjectile>();
     }
 
     // RENDER ARROW CALCULATION (REFATOR)
