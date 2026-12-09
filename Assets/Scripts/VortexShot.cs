@@ -62,6 +62,22 @@ public class VortexShot : MonoBehaviour
 
         active = true;
 
+        BreakableObject[] breakableObjects =
+            FindObjectsByType<BreakableObject>();
+
+        foreach (BreakableObject breakable in breakableObjects)
+        {
+            float distance = Vector2.Distance(
+                transform.position,
+                breakable.transform.position
+            );
+
+            if (distance <= pullRadius)
+            {
+                breakable.Break();
+            }
+        }
+
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
 
         if (rb != null)

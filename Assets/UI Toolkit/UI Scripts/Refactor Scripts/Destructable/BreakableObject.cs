@@ -5,20 +5,28 @@ public class BreakableObject : MonoBehaviour
     [SerializeField] private GameObject brokenPrefab;
     [SerializeField] private float explosionForce = 5f;
 
+    private bool isBroken = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Bullet"))
             return;
+
+        Break();
+    }
+
+    public void Break()
+    {
+        if (isBroken)
+            return;
+
+        isBroken = true;
+
         foreach (Collider2D col in GetComponentsInChildren<Collider2D>())
         {
             col.enabled = false;
         }
-        Break();
-    }
 
-    private void Break()
-    {
         GameObject brokenObject = Instantiate(
             brokenPrefab,
             transform.position,
@@ -30,7 +38,8 @@ public class BreakableObject : MonoBehaviour
 
         foreach (Rigidbody2D fragment in fragments)
         {
-            Vector2 direction = Random.insideUnitCircle.normalized;
+            Vector2 direction =
+                Random.insideUnitCircle.normalized;
 
             fragment.AddForce(
                 direction * explosionForce,
@@ -41,4 +50,3 @@ public class BreakableObject : MonoBehaviour
         Destroy(gameObject);
     }
 }
-

@@ -5,7 +5,6 @@ public class DestructableTiles : MonoBehaviour
 {
     public Tilemap destructableTileMap;
 
-
     private void Start()
     {
         destructableTileMap = GetComponent<Tilemap>();

@@ -173,7 +173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombShot
   fuseTime: 2
-  explosionRadius: 3
+  explosionRadius: 5
   explosionForce: 15
   explosionDamage: 150
 --- !u!114 &2998640436892321558

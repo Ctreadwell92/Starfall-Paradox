@@ -44,6 +44,22 @@ public class BombShot : MonoBehaviour
 
         Vector2 explosionPosition = transform.position;
 
+        BreakableObject[] breakableObjects =
+            FindObjectsByType<BreakableObject>();
+
+        foreach (BreakableObject breakable in breakableObjects)
+        {
+            float distance = Vector2.Distance(
+                explosionPosition,
+                breakable.transform.position
+            );
+
+            if (distance <= explosionRadius)
+            {
+                breakable.Break();
+            }
+        }
+
         Collider2D[] objectsHit =
             Physics2D.OverlapCircleAll(
                 explosionPosition,
