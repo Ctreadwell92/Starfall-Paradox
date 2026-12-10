@@ -12,14 +12,27 @@ public class Target : MonoBehaviour
     // When hit by bullet, explode
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Bullet"))
-        {
-            // Updated Code for testing UI  - Treadwell 
-            GameManager_UI gameManager = GameManager_UI.Instance;
-            gameManager.ReduceTargetCount();
+        CheckBulletHit(collision.gameObject);
+    }
 
-            Die();
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        CheckBulletHit(collision.gameObject);
+    }
+
+    private void CheckBulletHit(GameObject other)
+    {
+        if (isDead || !other.CompareTag("Bullet"))
+            return;
+
+        GameManager_UI gameManager = GameManager_UI.Instance;
+
+        if (gameManager != null)
+        {
+            gameManager.ReduceTargetCount();
         }
+
+        Die();
     }
 
     public void Die()

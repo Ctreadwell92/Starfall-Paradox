@@ -14,6 +14,7 @@ public class CannonLogic : MonoBehaviour, IPercentage
     [SerializeField] private Transform projectileSpawnLocation;
     [SerializeField] private Transform cannonTransform;
     [SerializeField] private float forceMultiplier = 200.0f;
+    [SerializeField] private float tripleShotSpread = 10.0f;
 
     [Space]
 
@@ -143,14 +144,77 @@ public class CannonLogic : MonoBehaviour, IPercentage
     // FIRE PROJECTILE LOGIC
     private void FireProjectile()
     {
-        if (IsGameCodeStopped()) return;
+        if (IsGameCodeStopped())
+            return;
+
         Vector3 trajectory = Vector3.zero;
         CalculateTrajectory(out trajectory);
-        if (!DoesMeetMin_(trajectory)) return;
-        if (!DoesHaveAmmo()) return;
 
-        Vector2 applyForce = projectileSpawnLocation.right * forceMultiplier;
+        if (!DoesMeetMin_(trajectory))
+            return;
+
+        if (!DoesHaveAmmo())
+            return;
+
+        Vector2 applyForce =
+            projectileSpawnLocation.right * forceMultiplier;
+
+        if (AmmoManager.Instance.GetCurrentShotType() == ShotType.Triple)
+        {
+            FireTripleShot(applyForce);
+            return;
+        }
+
         SpawnProjectile()?.Launch(applyForce, powerPercentage);
+    }
+    private void FireTripleShot(Vector2 applyForce)
+    {
+        GameObject projectilePrefab =
+            AmmoManager.Instance.GetCurrentAmmoPrefab();
+
+        if (projectilePrefab == null)
+            return;
+
+        if (!AmmoManager.Instance.ConsumeAmmo())
+            return;
+
+        GameObject[] bullets = new GameObject[3];
+
+        for (int i = 0; i < 3; i++)
+        {
+            float angle = (i - 1) * tripleShotSpread;
+
+            Vector2 direction =
+                Quaternion.Euler(0f, 0f, angle) * applyForce;
+
+            bullets[i] = Instantiate(
+                projectilePrefab,
+                projectileSpawnLocation.position,
+                Quaternion.identity
+            );
+
+            IProjectile projectile =
+                bullets[i].GetComponent<IProjectile>();
+
+            projectile?.Launch(direction, powerPercentage);
+        }
+
+        for (int i = 0; i < bullets.Length; i++)
+        {
+            for (int j = i + 1; j < bullets.Length; j++)
+            {
+                Collider2D first =
+                    bullets[i].GetComponent<Collider2D>();
+
+                Collider2D second =
+                    bullets[j].GetComponent<Collider2D>();
+
+                if (first != null && second != null)
+                {
+                    Physics2D.IgnoreCollision(first, second);
+                }
+            }
+        }
     }
     private void CalculateTrajectory(out Vector3 trajectory)
     {

@@ -208,6 +208,7 @@ MonoBehaviour:
   projectileSpawnLocation: {fileID: 8697454654482283267}
   cannonTransform: {fileID: 6847260814803379654}
   forceMultiplier: 400
+  tripleShotSpread: 10
   arrow: {fileID: 0}
   maxDrawDistance: 6
   arrowLengthMult: 0.5

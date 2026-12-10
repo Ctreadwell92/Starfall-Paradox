@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2998640436892321558}
   - component: {fileID: -1280165068754643206}
   - component: {fileID: 2221099704951119402}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BombProjectile_Rework
   m_TagString: Bullet
   m_Icon: {fileID: 0}

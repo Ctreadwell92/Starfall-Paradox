@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2928785635428151767}
   - component: {fileID: 3219863390880957082}
   - component: {fileID: 3612770089629352723}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GiantBullet_Rework
   m_TagString: Bullet
   m_Icon: {fileID: 0}

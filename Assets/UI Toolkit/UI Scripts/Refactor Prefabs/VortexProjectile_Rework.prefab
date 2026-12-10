@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: -8624942327708122483}
   - component: {fileID: 454492061915821255}
   - component: {fileID: -6734355203090030713}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: VortexProjectile_Rework
   m_TagString: Bullet
   m_Icon: {fileID: 0}

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 443366203515314629}
   - component: {fileID: 3065055135288803346}
   - component: {fileID: 4918448453697841163}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Enemy_Target
   m_TagString: Target
   m_Icon: {fileID: 0}
@@ -138,7 +138,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -167,7 +167,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  m_CollisionDetection: 1
+  m_Constraints: 4

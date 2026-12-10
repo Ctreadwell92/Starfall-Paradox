@@ -51,7 +51,7 @@ MonoBehaviour:
   destructionEnabled: 1
   affectedLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 7233
 --- !u!212 &-3773350897470304677
 SpriteRenderer:
   serializedVersion: 3

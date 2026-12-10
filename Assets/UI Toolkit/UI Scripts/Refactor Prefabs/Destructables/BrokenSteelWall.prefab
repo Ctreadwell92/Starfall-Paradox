@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6076297006091138052}
   - component: {fileID: 1105270912052102963}
   - component: {fileID: 1804123542531347174}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185,7 +185,7 @@ GameObject:
   - component: {fileID: 140309523376747913}
   - component: {fileID: 5388417097740886497}
   - component: {fileID: 3251771851192340279}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -359,7 +359,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8659102063400252973}
   - component: {fileID: 2743596426190483746}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: BrokenSteelWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -413,7 +413,7 @@ GameObject:
   - component: {fileID: 5027369586270095664}
   - component: {fileID: 466379735291151059}
   - component: {fileID: 9161159766954529825}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -588,7 +588,7 @@ GameObject:
   - component: {fileID: 8765011033049081546}
   - component: {fileID: 5127899692965230787}
   - component: {fileID: 8463851426139967341}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -762,7 +762,7 @@ GameObject:
   - component: {fileID: 2177873070542340088}
   - component: {fileID: 6420788825793897167}
   - component: {fileID: 4749468478751560207}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -937,7 +937,7 @@ GameObject:
   - component: {fileID: 3640354197302421547}
   - component: {fileID: 2374085762883819305}
   - component: {fileID: 2451512247448391043}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1118,7 +1118,7 @@ GameObject:
   - component: {fileID: 6435221354939742000}
   - component: {fileID: 4299446700407540428}
   - component: {fileID: 2744956274463652400}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1293,7 +1293,7 @@ GameObject:
   - component: {fileID: 8961925782647582783}
   - component: {fileID: 3219739709862777815}
   - component: {fileID: 9214674105930959665}
-  m_Layer: 9
+  m_Layer: 12
   m_Name: BlockBreakablePieces_1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
