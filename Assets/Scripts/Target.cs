@@ -25,13 +25,6 @@ public class Target : MonoBehaviour
         if (isDead || !other.CompareTag("Bullet"))
             return;
 
-        GameManager_UI gameManager = GameManager_UI.Instance;
-
-        if (gameManager != null)
-        {
-            gameManager.ReduceTargetCount();
-        }
-
         Die();
     }
 
@@ -46,6 +39,7 @@ public class Target : MonoBehaviour
         if (GameManager_UI.Instance != null)
         {
             GameManager_UI.Instance.AddScore(ENEMY_DEFEAT_SCORE);
+            GameManager_UI.Instance.ReduceTargetCount();
         }
 
         GameManager gameMan =

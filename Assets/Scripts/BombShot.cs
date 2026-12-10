@@ -74,6 +74,17 @@ public class BombShot : MonoBehaviour
 
         foreach (Collider2D objectHit in objectsHit)
         {
+            if (objectHit == null)
+                continue;
+
+            Target target = objectHit.GetComponentInParent<Target>();
+
+            if (target != null)
+            {
+                target.Die();
+                continue;
+            }
+
             Rigidbody2D rb = objectHit.attachedRigidbody;
 
             Vector2 targetPosition = objectHit.ClosestPoint(

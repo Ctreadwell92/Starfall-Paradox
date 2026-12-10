@@ -53,6 +53,18 @@ public class AmmoManager : MonoBehaviour
         return totalAmmo;
     }
 
+    public int GetRemainingAmmoCount()
+    {
+        int remainingAmmo = 0;
+
+        foreach (var ammo in ammoDictionary.Values)
+        {
+            remainingAmmo += ammo.currentAmmoCount;
+        }
+
+        return remainingAmmo;
+    }
+
     public bool ConsumeAmmo()
     {
         if (ammoDictionary.Count == 0)

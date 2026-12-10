@@ -34,7 +34,7 @@
             </ui:Label>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement name="AmmoInfoDisplay" style="flex-grow: 1; bottom: -25px; right: auto; position: absolute; height: 174px; width: 475px; justify-content: space-between; align-items: stretch; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Neon%20Cyan%20Sci-Fi%20HUD%20Panels.png?fileID=-2488575012813306016&amp;guid=09f7b6693d0ba0f4783c3cfa9809d668&amp;type=3#Neon Cyan Sci-Fi HUD Panels_3&quot;); align-self: stretch; left: 0; display: none;">
+    <ui:VisualElement name="AmmoInfoDisplay" style="flex-grow: 1; bottom: -25px; right: auto; position: absolute; height: 174px; width: 475px; justify-content: space-between; align-items: stretch; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UI%20Images/Neon%20Cyan%20Sci-Fi%20HUD%20Panels.png?fileID=-2488575012813306016&amp;guid=09f7b6693d0ba0f4783c3cfa9809d668&amp;type=3#Neon Cyan Sci-Fi HUD Panels_3&quot;); align-self: stretch; left: 0; display: flex;">
         <ui:VisualElement name="AmmoTypeContainer" style="flex-grow: 1; flex-direction: column; position: absolute; flex-shrink: 1; -unity-text-auto-size: best-fit 7px 100px; justify-content: space-between; align-items: stretch; align-self: center; right: 34px; bottom: 19px; top: 27px; left: 296px; margin-bottom: 5px; margin-top: 4px; padding-top: 0; padding-bottom: 0; padding-left: 3px; margin-right: 15px; margin-left: 10px;">
             <ui:Label name="AmmoType" text="Normal" class="text_front" style="padding-top: 2px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-right: 27px; padding-bottom: 0; padding-left: 10px; font-size: 32px;">
                 <Bindings>

@@ -87,18 +87,39 @@ public class GameManager_UI : MonoBehaviour
         gameInfo.CurrentAmmoCount--;
     }
 
-    private void CheckGameOver()
+    private void LateUpdate()
     {
-        bool isGameOver = gameInfo.TargetsToHit <= 0 || bulletsFired >= gameInfo.TotalAmmoAmount;
-        if (isGameOver)
-        {
-            IsGameOver = isGameOver;
-            bool wonGame = gameInfo.TargetsToHit <= 0;
-            OnGameOver?.Invoke(wonGame);
-        }
-
+        CheckGameOver();
     }
 
+    private void CheckGameOver()
+    {
+        if (IsGameOver)
+            return;
+
+        // Victory
+        if (gameInfo.TargetsToHit <= 0)
+        {
+            IsGameOver = true;
+            OnGameOver?.Invoke(true);
+            return;
+        }
+
+        // Check remaining ammunition.
+        if (AmmoManager.Instance == null)
+            return;
+
+        if (AmmoManager.Instance.GetRemainingAmmoCount() > 0)
+            return;
+
+        // Wait until ALL projectiles are gone.
+        if (FindObjectsByType<ProjectileBase>().Length > 0)
+            return;
+
+        // Defeat
+        IsGameOver = true;
+        OnGameOver?.Invoke(false);
+    }
 
     // Helper function to initialize the singleton instance - Treadwell
     void InitializeSingleton()

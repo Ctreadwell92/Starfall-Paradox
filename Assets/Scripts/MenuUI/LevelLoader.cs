@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 public class LevelLoader : MonoBehaviour
 {
     private const int MainMenuIndex = 0;
-    private const int LastLevelIndex = 3;
 
     public void LoadMainMenu()
     {
@@ -30,15 +29,16 @@ public class LevelLoader : MonoBehaviour
     public void LoadNextLevel()
     {
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
+        int nextSceneIndex = currentSceneIndex + 1;
 
-        if (currentSceneIndex < LastLevelIndex)
+        if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(currentSceneIndex + 1);
+            SceneManager.LoadScene(nextSceneIndex);
         }
         else
         {
-            Debug.LogWarning("No more levels to load.");
+            LoadMainMenu();
         }
     }
 
